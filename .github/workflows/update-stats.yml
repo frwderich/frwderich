@@ -1,8 +1,8 @@
-name: Update GitHub Chronicle Stats
+name: Update Chronicle Stats
 
 on:
   schedule:
-    - cron: "15 1 * * *" # daily at 08:15 WIB
+    - cron: "15 1 * * *" # daily 08:15 WIB
   workflow_dispatch:
 
 permissions:
@@ -15,30 +15,31 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
         with:
-          python-version: "3.12"
+          node-version: "22"
 
       - name: Install dependencies
-        run: pip install pyyaml
+        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
 
-      - name: Fetch GraphQL stats & render SVG cards
+      - name: Fetch GraphQL stats & rebuild animated SVGs + README
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          python scripts/generate_stats.py
-          python scripts/generate_assets.py
-          python scripts/build_readme.py
+          node src/fetch-stats.js
+          node src/build.js
+          node src/build-readme.js
+          node tools/lint-svg.mjs
 
       - name: Commit only if changed
         run: |
-          if git diff --quiet data/stats.json assets/stats/ assets/ui/ README.md; then
-            echo "Stats and README unchanged; nothing to commit."
+          if git diff --quiet data/stats.json assets/ README.md; then
+            echo "Stats, SVGs, and README unchanged; nothing to commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/stats.json assets/stats/ assets/ui/ README.md
-          git commit -m "chore(stats): refresh chronicle ledger and SVGs"
+          git add data/stats.json assets/ README.md
+          git commit -m "chore(stats): refresh GraphQL chronicle and contribution journey SVGs"
           git push

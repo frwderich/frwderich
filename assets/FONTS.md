@@ -1,16 +1,19 @@
 # Fonts & Licensing
 
-This profile uses a pixel-art visual aesthetic across SVGs and raster scenes.
+This profile converts typography directly into **vector `<path>` outlines** inside every animated SVG so rendering is 100% identical across browsers, operating systems, GitHub Camo, and offline previews — with zero external font requests, zero `@import`, and zero `<foreignObject>`.
 
-## Primary Pixel Font Choice
-- **Silkscreen** — by Jason Kottke (Google Fonts)
-  - License: **SIL Open Font License 1.1 (OFL-1.1)**
-  - URL: https://fonts.google.com/specimen/Silkscreen
-- **Fallback / Display Alternative:** **Press Start 2P** — by CodeMan38 (Google Fonts)
-  - License: **SIL Open Font License 1.1 (OFL-1.1)**
-  - URL: https://fonts.google.com/specimen/Press+Start+2P
+## Outlined OFL Fonts Used
+1. **Cinzel** — by Natanael Gama (Google Fonts)
+   - Role: Display titles, heraldic nameplate, section crest headers
+   - License: **SIL Open Font License 1.1 (OFL-1.1)**
+   - URL: https://fonts.google.com/specimen/Cinzel
+2. **Almendra** — by Ana Sanfelippo (Google Fonts)
+   - Role: Medieval storybook accents and tavern/banner subtitles
+   - License: **SIL Open Font License 1.1 (OFL-1.1)**
+   - URL: https://fonts.google.com/specimen/Almendra
+3. **Crimson Text** — by Sebastian Kosch (Google Fonts)
+   - Role: Crisp readable ledger numbers, dates, metadata, and card descriptions inside SVGs
+   - License: **SIL Open Font License 1.1 (OFL-1.1)**
+   - URL: https://fonts.google.com/specimen/Crimson+Text
 
-## Why GitHub README SVGs Use Safe Fallbacks
-GitHub sanitizes README HTML and strips external `<link>` and `@import` requests inside inline/embedded SVGs when rendered via Camo. To guarantee crisp rendering everywhere (desktop, mobile, offline, Camo):
-- Pixel text inside generated **raster PNG/GIF** assets can use our built-in 3×5 / 5×7 bitmap pixel font directly inside Python (`scripts/generate_scenes.py`), guaranteeing zero anti-aliasing and identical output on every OS.
-- Generated **SVG** cards (`assets/ui/*.svg`, `assets/stats/*.svg`) use `shape-rendering="crispEdges"` for all geometric shapes, borders, bars, and pixel icons, with a clean monospace stack (`'Silkscreen', 'Press Start 2P', ui-monospace, 'Cascadia Mono', 'Courier New', monospace`) so text stays sharp, selectable, and legible even without external font loading.
+All font files reside locally in `src/fonts/` solely for build-time glyph outlining (`opentype.js`). Every piece of information rendered in SVG also exists as real searchable Markdown text inside `README.md`.

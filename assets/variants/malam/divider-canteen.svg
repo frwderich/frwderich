@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="64" viewBox="0 0 840 64" role="img" aria-label="Journey Path: Resting and drinking from a canteen">
+<title>Journey Path: Resting and drinking from a canteen</title>
+<defs><clipPath id="clip-div-canteen"><rect x="0" y="0" width="840" height="64" rx="10" ry="10"/></clipPath><linearGradient id="div-bg-canteen" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" stop-color="#131926"/><stop offset="55%" stop-color="#1b2336"/><stop offset="100%" stop-color="#0d1417"/></linearGradient></defs>
+<style>@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-play-state: paused !important;
+  }
+  
+}</style>
+
+  <g clip-path="url(#clip-div-canteen)">
+    <rect width="840" height="64" fill="url(#div-bg-canteen)"/>
+    <!-- Subtle thin storybook baseline rule -->
+    <line x1="18" y1="50" x2="822" y2="50" stroke="#e8b468" stroke-width="1" opacity="0.34"/>
+    
+    <ellipse cx="418" cy="48" rx="18" ry="8" fill="#14202e"/>
+    <g transform="translate(416 44) scale(0.48 0.48)">
+    
+    <!-- Seated cloak draped behind -->
+    <path d="M-12,-44 C-22,-32 -25,-12 -20,2 L-2,2 L-2,-42 Z" fill="#25314a" stroke="#191f30" stroke-width="1.1"/>
+    <!-- Seated legs bent forward -->
+    <path d="M-2,-12 L19,-11 C24,-10 26,-6 25,-1 L16,2 L-2,2 Z" fill="#5b677f" stroke="#191f30" stroke-width="1.1"/>
+    <path d="M18,-9 L27,-2 C28.5,0 27.5,2 24,2.5 L15,2.5 L14,-7 Z" fill="#191f30"/>
+    <path d="M19,0 L31,0.5 C32.5,2 32,4 28,4.2 L18,4.2 Z" fill="#5e3d30" stroke="#301f19" stroke-width="0.9"/>
+    
+    <g>
+      <animateTransform attributeName="transform" type="translate" values="0 0;0 1.2;0 0" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="5s" repeatCount="indefinite"/>
+      
+      <!-- Torso / tabard -->
+      <path d="M-11,-44 C-5,-48 6,-48 11,-43 L13,-10 C5,-7 -6,-7 -12,-10 Z" fill="#374b6e" stroke="#191f30" stroke-width="1.2"/>
+      <path d="M-10,-43 C-4,-46 2,-46 4,-45 L4,-10 C-3,-9 -8,-10 -11,-11 Z" fill="#6178a1" opacity="0.22"/>
+      <rect x="-11" y="-22" width="23" height="3.8" rx="1" fill="#5e3d30" stroke="#301f19" stroke-width="0.9"/>
+      <path d="M0,-39 L2,-34 L6,-33.5 L2,-32 L0,-26 L-2,-32 L-6,-33.5 L-2,-34 Z" fill="#ba9052" opacity="0.82"/>
+      
+      <!-- Pauldrons -->
+      <path d="M-13,-42 C-13,-47 -5,-49 -1,-45 L-2,-36 C-6,-35 -11,-36 -13,-42 Z" fill="#5b677f" stroke="#191f30" stroke-width="1"/>
+      <path d="M13,-42 C13,-47 5,-49 1,-45 L2,-36 C6,-35 11,-36 13,-42 Z" fill="#5b677f" stroke="#191f30" stroke-width="1"/>
+      <!-- Great Helm -->
+      <g transform="translate(2 -47)">
+        <g transform="rotate(10 0 0)">
+    <animateTransform attributeName="transform" type="rotate" values="0 0 0;-18 0 0;-18 0 0;0 0 0" keyTimes="0;0.32;0.56;0.76" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="7.5s" repeatCount="indefinite"/>
+    <!-- Neck chainmail gorget -->
+    <path d="M-8,1 C-5,4 5,4 8,1 L7,-4 L-7,-4 Z" fill="#191f30"/>
+    <!-- Cylindrical great helm silhouette -->
+    <path d="M-10.5,-22 C-5,-26 5,-26 10.5,-22 C11.5,-14 11.5,-6 9.5,-1 C4,2 -4,2 -9.5,-1 C-11.5,-6 -11.5,-14 -10.5,-22 Z"
+      fill="#5b677f" stroke="#191f30" stroke-width="1.3"/>
+    <!-- Vertical side shading -->
+    <path d="M-10.2,-21 C-6,-24 0,-24.6 1,-24.6 L1,1.2 C-4,1.2 -8,0.2 -9.4,-1 C-11.2,-6 -11.2,-14 -10.2,-21 Z"
+      fill="#c4cedb" opacity="0.16"/>
+    <path d="M1,-24.6 C5,-24.2 8.5,-23 10.2,-21 C11.2,-14 11.2,-6 9.4,-1 C7,0.4 4,1.2 1,1.2 Z"
+      fill="#191f30" opacity="0.08"/>
+    <!-- Subtle brow cross reinforcement -->
+    <path d="M-10.5,-11.2 L10.5,-11.2 M0,-24 L0,-0.5" stroke="#ba9052" stroke-width="1.2" opacity="0.48"/>
+    <!-- Narrow visor slit (bowed slightly downward for calm/melancholic feel) -->
+    <path d="M-6.8,-10.2 L8.2,-9.2 L8.2,-7.1 L-6.8,-8.1 Z" fill="#191f30"/>
+    <path d="M-5.2,-9.7 L7.2,-8.9" stroke="#10131f" stroke-width="0.8" opacity="0.7"/>
+    <!-- Breathing pinhole dots -->
+    <circle cx="3.8" cy="-4.8" r="0.65" fill="#191f30"/>
+    <circle cx="6.2" cy="-4.4" r="0.65" fill="#191f30"/>
+    <circle cx="4.8" cy="-2.6" r="0.65" fill="#191f30"/>
+    <!-- Top rim sheen -->
+    <path d="M9.5,-22.5 C11.5,-16 11.5,-8 10.5,-1.5" fill="none" stroke="#ffaa57" stroke-width="1.7" stroke-linecap="round" opacity="0.78"/>
+    
+  </g>
+      </g>
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 6 -38;-56 6 -38;-56 6 -38;0 6 -38" keyTimes="0;0.30;0.56;0.78" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="7.5s" repeatCount="indefinite"/>
+        <path d="M5,-39 L15,-22 L10,-19 L2,-34 Z" fill="#5b677f" stroke="#191f30" stroke-width="0.8"/>
+        <ellipse cx="14" cy="-20" rx="3.4" ry="4.4" fill="#5e3d30" stroke="#301f19" stroke-width="0.8"/>
+      </g>
+    </g>
+  </g>
+    <g transform="translate(448 50) scale(-0.48 0.48)">
+    
+    <g transform="translate(-4 -3)">
+    <g><animateTransform attributeName="transform" type="rotate" values="0 0 0;16 0 0;-8 0 0;0 0 0" keyTimes="0;0.38;0.72;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="3.8s" repeatCount="indefinite"/>
+      <path d="M0,0 C-5,2 -10,1 -12,-2" fill="none" stroke="#542212" stroke-width="5.2" stroke-linecap="round"/>
+      <path d="M0,0 C-5,2 -10,1 -12,-2" fill="none" stroke="#de752e" stroke-width="3.4" stroke-linecap="round"/>
+      <g><animateTransform attributeName="transform" type="rotate" values="4 -12 -1;-20 -12 -1;14 -12 -1;4 -12 -1" keyTimes="0;0.42;0.76;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="3.8s" repeatCount="indefinite"/>
+        <path d="M-12,-2 C-16,-7 -13,-13 -16,-16" fill="none" stroke="#542212" stroke-width="4.6" stroke-linecap="round"/>
+        <path d="M-12,-2 C-16,-7 -13,-13 -16,-16" fill="none" stroke="#de752e" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M-14.5,-10 L-13.2,-12.5" stroke="#9c3b16" stroke-width="1.6"/>
+        <circle cx="-16" cy="-16" r="1.35" fill="#edd8bf"/>
+      </g>
+    </g>
+  </g>
+    <g>
+      <animateTransform attributeName="transform" type="scale" values="1 1;1.03 0.98;1 1" keyTimes="0;0.5;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="3.9s" repeatCount="indefinite"/>
+      <!-- Seated haunches & upright torso -->
+      <path d="M-7.5,-2 C-9,-10 -5.5,-21 2.5,-21 C7,-21 9,-14 8,-2 C5,0.5 -4,0.5 -7.5,-2 Z" fill="#de752e" stroke="#542212" stroke-width="1"/>
+      <ellipse cx="-2.2" cy="-14" rx="3.4" ry="5" fill="#ffc16e" opacity="0.38"/>
+      <!-- Tabby stripes -->
+      <path d="M-6,-12 C-3,-13 -1,-13 1,-12 M-6.5,-8 C-3.5,-9 -1,-9 1,-8 M-5,-16 C-2,-16.8 0,-16.8 2,-16" stroke="#9c3b16" stroke-width="1.5" stroke-linecap="round"/>
+      <!-- Cream chest & tucked paws -->
+      <ellipse cx="4.8" cy="-11.5" rx="3.1" ry="6.2" fill="#edd8bf"/>
+      <ellipse cx="3.2" cy="-1.2" rx="3" ry="1.6" fill="#edd8bf" stroke="#542212" stroke-width="0.8"/>
+      <ellipse cx="6.8" cy="-1.2" rx="2.6" ry="1.5" fill="#edd8bf" stroke="#542212" stroke-width="0.8"/>
+    </g>
+    <g transform="translate(2.5 -20.5)">
+    <g>
+      
+      <!-- Far ear -->
+      <path d="M-3,-6 L-5,-13 L1,-8 Z" fill="#9c3b16" stroke="#542212" stroke-width="0.9"/>
+      <!-- Near ear (twitches!) -->
+      <g>
+        <animateTransform attributeName="transform" type="rotate" values="0 3 -7;0 3 -7;-16 3 -7;4 3 -7;0 3 -7" keyTimes="0;0.78;0.84;0.9;1" keySplines="0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1;0.42 0 0.58 1" calcMode="spline" dur="6.2s" repeatCount="indefinite"/>
+        <path d="M1,-6 L5,-13.5 L6,-5.5 Z" fill="#de752e" stroke="#542212" stroke-width="0.9"/>
+        <path d="M2.5,-6.8 L4.7,-11.3 L5.1,-6.4 Z" fill="#eba095" opacity="0.72"/>
+      </g>
+      <!-- Head rounded oval -->
+      <ellipse cx="1.5" cy="-3.2" rx="7.2" ry="6.2" fill="#de752e" stroke="#542212" stroke-width="1"/>
+      <!-- Forehead highlight & tabby M stripes -->
+      <ellipse cx="0.5" cy="-6" rx="4.2" ry="2.2" fill="#ffc16e" opacity="0.55"/>
+      <path d="M-2.2,-8.2 L-1.5,-5.8 M0.5,-8.6 L0.5,-6 M3.1,-8.1 L2.4,-5.9" stroke="#9c3b16" stroke-width="1" stroke-linecap="round"/>
+      <!-- Cream muzzle -->
+      <ellipse cx="5.2" cy="-1.2" rx="3.4" ry="2.4" fill="#edd8bf"/>
+      <!-- Tiny nose -->
+      <polygon points="7.5,-2.2 8.7,-1.5 7.4,-0.8" fill="#d48078"/>
+      <!-- Open eye + slow calm blink -->
+      <g>
+        <animate attributeName="opacity" values="1;1;0;0;1;1" keyTimes="0;0.86;0.89;0.93;0.96;1" calcMode="linear" dur="4.8s" repeatCount="indefinite"/>
+        <ellipse cx="4.1" cy="-3.8" rx="1.15" ry="1.35" fill="#2c1912"/>
+        <circle cx="4.5" cy="-4.3" r="0.4" fill="#fff4e0"/>
+      </g>
+      <path d="M2.9,-3.7 Q4.1,-3.1 5.3,-3.8" fill="none" stroke="#2c1912" stroke-width="1" stroke-linecap="round" opacity="0">
+        <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.86;0.89;0.93;0.96;1" calcMode="linear" dur="4.8s" repeatCount="indefinite"/>
+      </path>
+    </g>
+  </g>
+  </g>
+    
+  </g>
+  <rect x="0.5" y="0.5" width="839" height="63" rx="10" ry="10" fill="none" stroke="#415170" stroke-width="1" opacity="0.45"/>
+</svg>
