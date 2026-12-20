@@ -1,0 +1,44 @@
+name: Update GitHub Chronicle Stats
+
+on:
+  schedule:
+    - cron: "15 1 * * *" # daily at 08:15 WIB
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-stats:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Fetch GraphQL stats & render SVG cards
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/generate_stats.py
+          python scripts/generate_assets.py
+          python scripts/build_readme.py
+
+      - name: Commit only if changed
+        run: |
+          if git diff --quiet data/stats.json assets/stats/ assets/ui/ README.md; then
+            echo "Stats and README unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/stats.json assets/stats/ assets/ui/ README.md
+          git commit -m "chore(stats): refresh chronicle ledger and SVGs"
+          git push
