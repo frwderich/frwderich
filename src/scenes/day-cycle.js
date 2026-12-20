@@ -1,136 +1,149 @@
-// DAY CYCLE (72s seamless loop): Continuous painterly color grading through
+// DAY CYCLE (72s seamless pixel loop): Continuous cross-fade through
 // pagi -> siang -> sore -> malam -> pagi for the collapsed <details> gallery.
+// Fixes applied:
+//  - Non-overlapping phase label pills (strict windowVis switching — zero double-exposure!)
+//  - Warm campfire light rim subtly appears on knight & cat at night
 
 import { PALETTES } from "../core/palettes.js";
-import { svgDoc, roundedClipDef, frameBorder, linearGrad, smilTransform, easeSplines } from "../core/svg.js";
+import { svgDoc, pixelClipDef, smilTransform, smilAnim, easeSplines, windowVis, frameCycle } from "../core/svg.js";
+import { pxRect, pxSkyDither, pxCircle, pxEllipse, pxHill, pxPine, pxStars, pxBird, pxMote, pxFrame } from "../core/pixel.js";
 import { renderKnightStand } from "../rig/knight.js";
 import { renderCatSit } from "../rig/cat.js";
-import { drawPine, drawStars, drawBird, drawMote } from "./env.js";
-import { outlineText } from "../core/text.js";
+import { pixelText } from "../core/text.js";
 
+const VW = 280;
+const VH = 86;
 const W = 840;
-const H = 260;
+const H = 258;
 const DUR = "72s";
 
 export function buildDayCycle() {
   const { pagi, siang, sore, malam } = PALETTES;
 
-  const defs = [
-    roundedClipDef("clip-cycle", W, H, 16),
-    linearGrad("dc-sky-pagi", [{ o: "0%", c: pagi.skyTop }, { o: "55%", c: pagi.skyMid }, { o: "100%", c: pagi.horizon }]),
-    linearGrad("dc-sky-siang", [{ o: "0%", c: siang.skyTop }, { o: "55%", c: siang.skyMid }, { o: "100%", c: siang.horizon }]),
-    linearGrad("dc-sky-sore", [{ o: "0%", c: sore.skyTop }, { o: "55%", c: sore.skyMid }, { o: "100%", c: sore.horizon }]),
-    linearGrad("dc-sky-malam", [{ o: "0%", c: malam.skyTop }, { o: "55%", c: malam.skyMid }, { o: "100%", c: malam.horizon }]),
-  ].join("");
+  const sPagi = pxSkyDither("dc-p", VW, VH, [pagi.skyTop, pagi.skyMid, pagi.skyLow, pagi.horizon], { bandRatios: [0, 0.25, 0.5, 0.72] });
+  const sSiang = pxSkyDither("dc-d", VW, VH, [siang.skyTop, siang.skyMid, siang.skyLow, siang.horizon], { bandRatios: [0, 0.28, 0.56, 0.78] });
+  const sSore = pxSkyDither("dc-s", VW, VH, [sore.skyTop, sore.skyMid, sore.skyLow, sore.horizon], { bandRatios: [0, 0.25, 0.5, 0.72] });
+  const sMalam = pxSkyDither("dc-m", VW, VH, [malam.skyTop, malam.skyMid, malam.skyLow, malam.horizon], { bandRatios: [0, 0.28, 0.56, 0.78] });
 
-  // Continuous smooth crossfade opacity curves summing visually across 0..1
-  const opPagi = "1;1;0;0;0;1";
+  const defs = pixelClipDef("clip-cycle", VW, VH, 2) + sPagi.defs + sSiang.defs + sSore.defs + sMalam.defs;
+
+  const kt = "0;0.08;0.28;0.52;0.78;1";
   const opSiang = "0;0;1;0;0;0";
   const opSore = "0;0;0;1;0;0";
   const opMalam = "0;0;0;0;1;0";
-  const kt = "0;0.08;0.28;0.52;0.78;1";
 
   const sunArc = smilTransform({
     type: "translate",
-    values: "0 65;-110 -50;-240 20;-280 120;240 120;0 65",
+    values: "0 20;-36 -16;-80 6;-92 40;80 40;0 20",
     keyTimes: kt,
     keySplines: easeSplines(5),
     dur: DUR,
   });
-
   const moonArc = smilTransform({
     type: "translate",
-    values: "0 90;0 90;0 90;0 50;0 -48;0 90",
+    values: "0 30;0 30;0 30;0 16;0 -14;0 30",
     keyTimes: kt,
     keySplines: easeSplines(5),
     dur: DUR,
   });
 
-  const label = (txt, opVals) =>
-    `<g opacity="0">
-      <animate attributeName="opacity" values="${opVals}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-      <rect x="20" y="18" width="210" height="28" rx="14" fill="#0e1320" opacity="0.58"/>
-      ${outlineText(txt, 125, 36, { font: "display", size: 11, fill: "#f2eadc", align: "center", letterSpacing: 1.2 })}
-    </g>`;
+  const pill = (txt) => `<g>
+    ${pxRect(6, 6, 86, 11, "#0e1320", 'opacity="0.72"')}
+    ${pxRect(6, 6, 86, 1, "#64738f")}
+    ${pxRect(6, 16, 86, 1, "#64738f")}
+    ${pixelText(txt, 49, 9, { font: "mini", scale: 1, fill: "#f2eadc", align: "center" })}
+  </g>`;
+
+  const farFn = (x) => 59 - Math.round(7 * Math.sin((x / 280) * Math.PI * 2) + 2 * Math.cos((x / 280) * Math.PI * 4));
+  const midFn = (x) => 66 - Math.round(4 * Math.sin((x / 280) * Math.PI * 2 + 1));
+  const fgFn = (x) => 74 - Math.round(2 * Math.sin((x / 280) * Math.PI * 2 + 0.4));
+
+  const fire = frameCycle(
+    [
+      pxRect(-2, -4, 4, 4, "#f08935") + pxRect(-1, -6, 2, 3, "#ffdf78"),
+      pxRect(-2, -5, 4, 5, "#f08935") + pxRect(0, -7, 2, 4, "#ffdf78"),
+    ],
+    { dur: "0.7s" }
+  );
 
   const body = `
   <g clip-path="url(#clip-cycle)">
     <!-- Sky cross-fade stack -->
-    <rect width="${W}" height="${H}" fill="url(#dc-sky-pagi)"/>
-    <rect width="${W}" height="${H}" fill="url(#dc-sky-siang)" opacity="0">
-      <animate attributeName="opacity" values="${opSiang}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-    </rect>
-    <rect width="${W}" height="${H}" fill="url(#dc-sky-sore)" opacity="0">
-      <animate attributeName="opacity" values="${opSore}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-    </rect>
-    <rect width="${W}" height="${H}" fill="url(#dc-sky-malam)" opacity="0">
-      <animate attributeName="opacity" values="${opMalam}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-    </rect>
+    ${sPagi.body}
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opSiang, keyTimes: kt, dur: DUR })}${sSiang.body}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opSore, keyTimes: kt, dur: DUR })}${sSore.body}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opMalam, keyTimes: kt, dur: DUR })}${sMalam.body}</g>
 
-    <!-- Stars fade in smoothly for malam -->
+    <!-- Stars fade in smoothly at night -->
     <g opacity="0">
-      <animate attributeName="opacity" values="${opMalam}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-      ${drawStars(34, { w: W, maxH: 145, color: "#dce6f5" })}
+      ${smilAnim({ attr: "opacity", values: opMalam, keyTimes: kt, dur: DUR })}
+      ${pxStars(34, { w: VW, maxH: 48, color: "#dce6f5" })}
     </g>
 
-    <!-- Continuous sun & moon arcs -->
-    <g transform="translate(560 120)">
+    <!-- Sun & Moon arcs tucked cleanly behind hills -->
+    <g transform="translate(186 38)">
       <g>${sunArc}
-        <circle cx="0" cy="0" r="68" fill="#ffe7b0" opacity="0.24"/>
-        <circle cx="0" cy="0" r="28" fill="#fff4d6" opacity="0.92"/>
+        ${pxCircle(0, 0, 20, "#ffe7b0", { opacity: 0.24 })}
+        ${pxCircle(0, 0, 9, "#fff4d6", { opacity: 0.94 })}
       </g>
     </g>
-    <g transform="translate(460 112)">
+    <g transform="translate(154 34)">
       <g>${moonArc}
-        <path d="M0,-18 A18,18 0 1,0 14,12 A14,14 0 1,1 0,-18 Z" fill="#e6ecf7" opacity="0.9"/>
+        ${pxCircle(0, 0, 6, "#e6ecf7", { opacity: 0.92 })}
+        ${pxCircle(3, -2, 5, malam.skyMid, { opacity: 0.95 })}
       </g>
     </g>
 
-    ${drawBird("#4a4a5e", { startX: -30, endX: 880, y: 76, dur: "32s", scale: 0.85 })}
+    ${pxBird("#4a4a5e", { startX: -12, endX: 292, y: 24, dur: "32s" })}
 
-    <!-- Layered hills shifting tint subtly with time -->
-    <path d="M0,180 Q180,142 380,170 T840,164 L840,260 L0,260 Z" fill="#6b7285" opacity="0.72">
-      <animate attributeName="fill" values="${pagi.farRidge};${pagi.farRidge};${siang.farRidge};${sore.farRidge};${malam.farRidge};${pagi.farRidge}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-    </path>
-    <path d="M0,202 Q210,178 420,196 T840,194 L840,260 L0,260 Z" fill="#4f5c63">
-      <animate attributeName="fill" values="${pagi.midRidge};${pagi.midRidge};${siang.midRidge};${sore.midRidge};${malam.midRidge};${pagi.midRidge}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-    </path>
-    ${drawPine(pagi, { x: 112, y: 204, h: 52, color: "#1d2a30", sway: true, swayDur: "9s" })}
-    ${drawPine(pagi, { x: 146, y: 207, h: 38, color: "#1d2a30" })}
-    ${drawPine(pagi, { x: 702, y: 202, h: 58, color: "#1d2a30", sway: true, swayDur: "8.4s" })}
+    <!-- Layered hills shifting color with WIB time -->
+    <g>
+      ${pxHill(VW, VH, farFn, pagi.farRidge, { step: 3 }).replace(/fill="[^"]+"/g, `fill="${pagi.farRidge}"`)}
+    </g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opSiang, keyTimes: kt, dur: DUR })}${pxHill(VW, VH, farFn, siang.farRidge, { step: 3 })}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opSore, keyTimes: kt, dur: DUR })}${pxHill(VW, VH, farFn, sore.farRidge, { step: 3 })}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opMalam, keyTimes: kt, dur: DUR })}${pxHill(VW, VH, farFn, malam.farRidge, { step: 3 })}</g>
 
-    <path d="M0,224 Q240,210 460,222 T840,226 L840,260 L0,260 Z" fill="#2c3a39">
-      <animate attributeName="fill" values="${pagi.ground};${pagi.ground};${siang.ground};${sore.ground};${malam.ground};${pagi.ground}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-    </path>
+    <g>${pxHill(VW, VH, midFn, pagi.midRidge, { step: 3 })}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opSiang, keyTimes: kt, dur: DUR })}${pxHill(VW, VH, midFn, siang.midRidge, { step: 3 })}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opSore, keyTimes: kt, dur: DUR })}${pxHill(VW, VH, midFn, sore.midRidge, { step: 3 })}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opMalam, keyTimes: kt, dur: DUR })}${pxHill(VW, VH, midFn, malam.midRidge, { step: 3 })}</g>
 
-    <!-- Campfire embers appear subtly at night -->
-    <g transform="translate(474 222)" opacity="0">
-      <animate attributeName="opacity" values="${opMalam}" keyTimes="${kt}" dur="${DUR}" repeatCount="indefinite"/>
-      <ellipse cx="0" cy="0" rx="28" ry="8" fill="#ff943d" opacity="0.34"/>
-      <path d="M-7,0 C-8,-10 -2,-16 0,-22 C3,-16 8,-9 7,0 Z" fill="#f08935">
-        <animate attributeName="d" values="M-7,0 C-8,-10 -2,-16 0,-22 C3,-16 8,-9 7,0 Z;M-7,0 C-6,-12 -1,-18 2,-26 C5,-18 8,-10 7,0 Z;M-7,0 C-8,-10 -2,-16 0,-22 C3,-16 8,-9 7,0 Z" dur="1.1s" repeatCount="indefinite"/>
-      </path>
+    ${pxPine(pagi, { x: 38, y: 67, h: 18, color: "#1d2a30", sway: true, swayDur: "6s" })}
+    ${pxPine(pagi, { x: 49, y: 68, h: 13, color: "#1d2a30" })}
+    ${pxPine(pagi, { x: 234, y: 66, h: 20, color: "#1d2a30", sway: true, swayDur: "6.4s" })}
+
+    <g>${pxHill(VW, VH, fgFn, pagi.ground, { step: 3 })}</g>
+    <g opacity="0">${smilAnim({ attr: "opacity", values: opMalam, keyTimes: kt, dur: DUR })}${pxHill(VW, VH, fgFn, malam.ground, { step: 3 })}</g>
+
+    <!-- Campfire appears subtly at night -->
+    <g transform="translate(158 74)" opacity="0">
+      ${smilAnim({ attr: "opacity", values: opMalam, keyTimes: kt, dur: DUR })}
+      ${pxEllipse(0, 0, 12, 3, "#ff943d", { opacity: 0.34 })}
+      ${fire}
     </g>
 
-    <!-- Knight & orange tabby cat vigil across the entire day -->
-    ${renderKnightStand(pagi, { x: 416, y: 222, scale: 0.96, rimSide: "right", plantedSword: true })}
-    ${renderCatSit(pagi, { x: 372, y: 224, scale: 0.96 })}
+    <!-- Knight & orange tabby cat vigil across entire day -->
+    ${renderKnightStand(pagi, { x: 138, y: 74, rimSide: "right", plantedSword: true })}
+    ${renderCatSit(pagi, { x: 122, y: 75 })}
 
-    ${drawMote({ cx: 280, cy: 170, r: 1.7, color: "#ffe7b5", dx: 24, dy: -22, dur: "11s" })}
-    ${drawMote({ cx: 560, cy: 184, r: 1.5, color: "#d9ed8a", dx: -20, dy: -18, dur: "9.5s", begin: "2s" })}
+    ${pxMote({ x: 92, y: 54, color: "#ffe7b5", dx: 8, dy: -7, dur: "11s" })}
+    ${pxMote({ x: 186, y: 58, color: "#d9ed8a", dx: -7, dy: -6, dur: "9.5s", begin: "2s" })}
 
-    <!-- Phase pill label -->
-    ${label("PAGI · 05:00–10:00 WIB", opPagi)}
-    ${label("SIANG · 10:00–15:00 WIB", opSiang)}
-    ${label("SORE · 15:00–18:00 WIB", opSore)}
-    ${label("MALAM · 18:00–05:00 WIB", opMalam)}
+    <!-- Strictly non-overlapping phase label pills -->
+    ${windowVis(pill("PAGI 05-10 WIB"), [[0, 0.22]], { dur: DUR })}
+    ${windowVis(pill("SIANG 10-15 WIB"), [[0.22, 0.45]], { dur: DUR })}
+    ${windowVis(pill("SORE 15-18 WIB"), [[0.45, 0.68]], { dur: DUR })}
+    ${windowVis(pill("MALAM 18-05 WIB"), [[0.68, 1]], { dur: DUR })}
   </g>
-  ${frameBorder(W, H, "#64738f", 16, 1.5, 0.72)}`;
+  ${pxFrame(VW, VH, "#64738f", { rivetCol: "#e3b97b" })}`;
 
   return svgDoc({
     w: W,
     h: H,
-    title: "72-second continuous Day Cycle through pagi, siang, sore, and malam WIB.",
+    vw: VW,
+    vh: VH,
+    title: "72-second continuous pixel-art Day Cycle through pagi, siang, sore, and malam WIB.",
     defs,
     body,
   });

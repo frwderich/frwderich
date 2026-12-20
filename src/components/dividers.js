@@ -110,7 +110,8 @@ export function buildDividers(p) {
       scale: 0.46,
       rimSide: "right",
       plantedSword: false,
-      armFrontExtra: smilTransform({ type: "rotate", values: "0 6 -56;-48 6 -56;-48 6 -56;0 6 -56", keyTimes: "0;0.24;0.42;0.58", dur: "9s" }),
+      raisedArm: true,
+      armAnim: smilTransform({ type: "rotate", values: "0 3 -12;-48 3 -12;-48 3 -12;0 3 -12;0 3 -12", keyTimes: "0;0.24;0.42;0.58;1", dur: "9s" }),
     })}
     ${renderCatSit(p, { x: 392, y: 50, scale: 0.48 })}
     `,
@@ -174,9 +175,9 @@ export function buildDividers(p) {
       y: 44,
       scale: 0.48,
       rimSide: "right",
-      headAnim: smilTransform({ type: "rotate", values: "0 0 0;-18 0 0;-18 0 0;0 0 0", keyTimes: "0;0.32;0.56;0.76", keySplines: easeSplines(3), dur: "7.5s" }),
+      headAnim: smilTransform({ type: "rotate", values: "0 0 0;-18 0 0;-18 0 0;0 0 0;0 0 0", keyTimes: "0;0.32;0.56;0.76;1", keySplines: easeSplines(4), dur: "7.5s" }),
       frontArmContent: `<g>
-        <animateTransform attributeName="transform" type="rotate" values="0 6 -38;-56 6 -38;-56 6 -38;0 6 -38" keyTimes="0;0.30;0.56;0.78" keySplines="${easeSplines(3)}" calcMode="spline" dur="7.5s" repeatCount="indefinite"/>
+        <animateTransform attributeName="transform" type="rotate" values="0 6 -38;-56 6 -38;-56 6 -38;0 6 -38;0 6 -38" keyTimes="0;0.30;0.56;0.78;1" keySplines="${easeSplines(4)}" calcMode="spline" dur="7.5s" repeatCount="indefinite"/>
         <path d="M5,-39 L15,-22 L10,-19 L2,-34 Z" fill="${p.helmMid}" stroke="${p.helmDark}" stroke-width="0.8"/>
         <ellipse cx="14" cy="-20" rx="3.4" ry="4.4" fill="${p.leather}" stroke="${p.leatherDark}" stroke-width="0.8"/>
       </g>`,
