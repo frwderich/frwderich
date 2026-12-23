@@ -1,24 +1,22 @@
 {
-  "name": "frwderich-profile-motion",
-  "version": "2.0.0",
+  "name": "frwderich-profile",
+  "version": "3.0.0",
   "private": true,
   "type": "module",
-  "description": "Painterly-flat vector motion-graphics GitHub profile generator for frwderich (pure animated SVG engine).",
+  "description": "A restrained, layered GitHub profile built from self-contained SVG assets.",
   "scripts": {
     "build": "node src/build.js",
     "build:readme": "node src/build-readme.js",
-    "build:stats": "node src/fetch-stats.js && node src/build.js",
-    "select": "node src/select-phase.js",
+    "build:stats": "node src/fetch-stats.js && node src/build.js && node src/build-readme.js",
     "lint:svg": "node tools/lint-svg.mjs",
     "verify": "node tools/verify.mjs",
+    "preview": "node tools/screenshot-gfm.mjs",
     "todo": "node src/build-todo.js"
   },
   "dependencies": {
-    "js-yaml": "^4.1.0",
-    "opentype.js": "^1.3.4"
+    "js-yaml": "^4.1.0"
   },
   "devDependencies": {
-    "playwright": "^1.51.1",
-    "pngjs": "^7.0.0"
+    "playwright": "^1.51.1"
   }
 }

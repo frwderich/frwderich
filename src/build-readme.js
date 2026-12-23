@@ -1,276 +1,79 @@
 #!/usr/bin/env node
-// Emit README.md from profile.config.yml + data/stats.json using animated SVG assets.
-// Strictly preserves all content as real searchable Markdown/HTML text alongside visuals.
+// Keep profile information as searchable Markdown; SVGs provide the visual system.
 
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
-import { medievalMedalTitle } from "./core/medals.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CONFIG_PATH = path.join(ROOT, "profile.config.yml");
-const STATS_PATH = path.join(ROOT, "data", "stats.json");
-const OUT_README = path.join(ROOT, "README.md");
+const cfg = yaml.load(fs.readFileSync(path.join(ROOT, "profile.config.yml"), "utf8"));
+const stats = JSON.parse(fs.readFileSync(path.join(ROOT, "data", "stats.json"), "utf8"));
+const { identity, focus, featured_project: project, skills, medals, pinned_repos: pinned, meta } = cfg;
+const generatedAt = stats.generated_at ? new Date(stats.generated_at).toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }) : "unknown date";
+const code = (value) => "`" + value + "`";
+const count = (value, singular, plural = `${singular}s`) => `${value ?? 0} ${Number(value) === 1 ? singular : plural}`;
+const lines = [
+  "<!-- Generated from profile.config.yml + data/stats.json via node src/build-readme.js -->",
+  '<div align="center">',
+  "",
+  '<img src="assets/hero.svg" width="100%" alt="frwderich — Founder of Syntax Genesis and Network Engineer based in Jakarta, Indonesia; abstract layered sphere and network paths" />',
+  "",
+  `**${identity.tagline}**<br />`,
+  `${identity.role} · ${identity.interests} · ${identity.location}`,
+  "",
+  `Member since ${identity.member_since} · ${stats.followers ?? 0} followers · following ${stats.following ?? 0}`,
+  "",
+  (identity.socials || []).map((social) => `[${social.label} ↗](${social.url})`).join(" &nbsp;·&nbsp; "),
+  "",
+  "</div>",
+  "",
+  "## Focus",
+  "",
+];
 
-const escCell = (s) => String(s ?? "").replace(/\|/g, "\\|").trim();
-
-function buildReadme(cfg, stats) {
-  const { meta, identity: ident, about, quests = [], featured_projects: projects = [], more_projects: more = [], armory, education: edu = [], medals = [], pinned_repos: pins = [], tavern } = cfg;
-  const lines = [];
-
-  lines.push("<!-- Generated from profile.config.yml + data/stats.json via node src/build-readme.js -->");
-  lines.push("<!-- ===== 1. BANNER & HERALDRY ===== -->");
-  lines.push('<div align="center">');
+for (const item of focus || []) {
+  lines.push(`**${item.title}** — ${item.detail}`);
   lines.push("");
-  lines.push(
-    `<img src="assets/current/hero.svg" width="830" alt="Animated pixel-art Little Prince with wind-blown hair, warm scarf, tiny circlet, scabbard, and orange tabby cat; updates hourly for WIB (UTC+7)" />`
-  );
-  lines.push("");
-  lines.push(`<img src="assets/current/crest.svg" width="580" alt="${ident.name} (${ident.handle}) animated heraldic crest" />`);
-  lines.push("");
-  lines.push(`# ${ident.name} (\`${ident.handle}\`)`);
-  lines.push("");
-  lines.push(`**${ident.tagline}**`);
-  lines.push("");
-  lines.push(
-    `Pronouns: \`${ident.pronouns}\` · Location: **${ident.location}** · Followers: **${stats.followers ?? ident.followers}** · Following: **${stats.following ?? ident.following}**`
-  );
-  lines.push("");
-  lines.push(`Website: [${ident.website_label}](${ident.website})`);
-  lines.push("");
-
-  // The phase-specific medieval medallions keep each platform label visible.
-  const socImgs = (ident.socials || []).map((s) => {
-    const img = `<img src="assets/current/social-${s.icon}.svg" width="48" height="48" alt="${s.label}" />`;
-    const card = `${img} <b>${s.label}</b>`;
-    return s.url ? `<a href="${s.url}">${card}</a>` : `<span>${card}</span>`;
-  });
-  lines.push(socImgs.join(" "));
-  lines.push("");
-
-  const socText = (ident.socials || []).map((s) => (s.url ? `[${s.label}](${s.url})` : `${s.label}: \`${s.text}\``));
-  lines.push("<sub>" + socText.join(" · ") + "</sub>");
-  lines.push("");
-
-  if (meta.profile_views?.enabled && meta.profile_views?.url) {
-    lines.push(`<img src="${meta.profile_views.url}" alt="Profile views counter" />`);
-  } else {
-    lines.push("<sub>Profile views: `TODO(me): enable counter in profile.config.yml (see TODO.md)`</sub>");
-  }
-  lines.push("");
-
-  // Collapsed 72-second Day Cycle SVG gallery
-  lines.push("<details>");
-  lines.push("<summary><b>See the realm at every hour (72s continuous Day Cycle · WIB / UTC+7)</b></summary>");
-  lines.push("");
-  lines.push(
-    '<img src="assets/day-cycle.svg" width="820" loading="lazy" alt="72-second continuous color-graded cycle through pagi, siang, sore, and malam WIB" />'
-  );
-  lines.push("");
-  lines.push("<table>");
-  lines.push("<tr>");
-  lines.push('<td width="50%" align="center"><sub><b>Pagi</b> · 05:00–10:00 WIB<br />Golden wheat meadow</sub></td>');
-  lines.push('<td width="50%" align="center"><sub><b>Siang</b> · 10:00–15:00 WIB<br />Pebble toss by the river</sub></td>');
-  lines.push("</tr><tr>");
-  lines.push('<td width="50%" align="center"><sub><b>Sore</b> · 15:00–18:00 WIB<br />Sunset hilltop and his cat</sub></td>');
-  lines.push('<td width="50%" align="center"><sub><b>Malam</b> · 18:00–05:00 WIB<br />Campfire under the stars</sub></td>');
-  lines.push("</tr>");
-  lines.push("</table>");
-  lines.push("");
-  lines.push("</details>");
-  lines.push("");
-  lines.push("</div>");
-  lines.push("");
-  lines.push('<img src="assets/current/journey.svg" width="830" height="442" alt="Seven animated Journey Path moments: the Little Prince and his cat cross a bridge, pause at a signpost, light a lantern, climb steps, read a map, rest, and chase a butterfly" />');
-  lines.push("");
-
-  // 2. Character Sheet
-  lines.push("<!-- ===== 2. CHARACTER SHEET ===== -->");
-  lines.push("## Character Sheet");
-  lines.push("");
-  for (const para of about.bio || []) {
-    lines.push(para);
-    lines.push("");
-  }
-  lines.push(`**Status:** ${about.status}`);
-  lines.push("");
-  lines.push("```yaml");
-  for (const [k, v] of Object.entries(about.character_sheet || {})) {
-    lines.push(`${k}: "${v}"`);
-  }
-  lines.push("```");
-  lines.push("");
-  lines.push(`<sub>${ident.display_name_note || ""}</sub>`);
-  lines.push("");
-  lines.push("");
-
-  // 3. Current Quests
-  lines.push("<!-- ===== 3. CURRENT QUESTS ===== -->");
-  lines.push("## Current Quests");
-  lines.push("");
-  lines.push('<img src="assets/current/quests.svg" width="540" height="192" alt="Animated progress board for all current quests" />');
-  lines.push("");
-  quests.forEach((q, i) => {
-    const idx = i + 1;
-    const titleMd = q.url ? `[${q.title}](${q.url})` : q.title;
-    lines.push(`- **${titleMd}** — *${q.status}* · **${q.done} of ${q.total} milestones**: ${q.summary}${q.note && q.note !== "placeholder" ? ` <sub>(${q.note})</sub>` : ""}`);
-    lines.push("");
-  });
-
-  // 4. Hall of Deeds
-  lines.push("<!-- ===== 4. HALL OF DEEDS ===== -->");
-  lines.push("## Hall of Deeds");
-  lines.push("");
-  lines.push('<img src="assets/current/deeds.svg" width="816" height="166" alt="Animated banners for the featured projects" />');
-  lines.push("");
-  lines.push("<table>");
-  for (let i = 0; i < projects.length; i += 2) {
-    lines.push("<tr>");
-    for (const [offset, p] of projects.slice(i, i + 2).entries()) {
-      const idx = i + offset + 1;
-      const links = [];
-      if (p.links?.repo) links.push(`<a href="${p.links.repo}">Repo</a>`);
-      if (p.links?.case_study) links.push(`<a href="${p.links.case_study}">Case study</a>`);
-      if (p.links?.live) links.push(`<a href="${p.links.live}">Live</a>`);
-      const linkLine = links.length ? links.join(" · ") : "<code>TODO(me): add Repo / Case study / Live links</code>";
-      lines.push('<td width="50%" valign="top">');
-      lines.push(`<p><b>${p.title}</b> — <code>${p.category}</code> · ${(p.stack || []).join(" · ")}<br />${p.description}<br />${linkLine}</p>`);
-      lines.push("</td>");
-    }
-    if (projects.slice(i, i + 2).length === 1) lines.push('<td width="50%"></td>');
-    lines.push("</tr>");
-  }
-  lines.push("</table>");
-  lines.push("");
-  lines.push("<details>");
-  lines.push("<summary><b>More projects</b></summary>");
-  lines.push("");
-  lines.push("| Project | Area | Summary |");
-  lines.push("| --- | --- | --- |");
-  for (const mp of more) {
-    const nm = mp.url ? `[${escCell(mp.project)}](${mp.url})` : escCell(mp.project);
-    lines.push(`| ${nm} | ${escCell(mp.area)} | ${escCell(mp.summary)} |`);
-  }
-  lines.push("");
-  lines.push("</details>");
-  lines.push("");
-
-  // 5. The Armory
-  lines.push("<!-- ===== 5. THE ARMORY ===== -->");
-  lines.push("## The Armory");
-  lines.push("");
-  lines.push('<img src="assets/current/armory.svg" width="816" height="264" alt="Animated five-slot medieval armory: shield, blade, banner, vault, and satchel" />');
-  lines.push("");
-  lines.push("<table>");
-  const slots = armory.slots || [];
-  for (let i = 0; i < slots.length; i += 2) {
-    lines.push("<tr>");
-    for (const [offset, sl] of slots.slice(i, i + 2).entries()) {
-      const idx = i + offset + 1;
-      lines.push('<td width="50%" valign="top">');
-      lines.push(`<p><b>${sl.slot}</b><br />${(sl.items || []).map((it) => `<code>${it}</code>`).join(" ")}</p>`);
-      lines.push("</td>");
-    }
-    if (slots.slice(i, i + 2).length === 1) lines.push('<td width="50%"></td>');
-    lines.push("</tr>");
-  }
-  lines.push("</table>");
-  lines.push("");
-  lines.push(`**Also:** ${armory.also}`);
-  lines.push("");
-
-  // 6. Scrolls of Learning
-  lines.push("<!-- ===== 6. SCROLLS OF LEARNING ===== -->");
-  lines.push("## Scrolls of Learning");
-  lines.push("");
-  lines.push('<img src="assets/current/education.svg" width="830" alt="Scrolls of Learning — animated education timeline with candle flicker and quill" />');
-  lines.push("");
-  lines.push("| Years | Institution | Program | Focus |");
-  lines.push("| --- | --- | --- | --- |");
-  for (const ed of edu) {
-    lines.push(`| ${escCell(ed.years)} | **${escCell(ed.institution)}** | ${escCell(ed.program)} | ${escCell(ed.focus)} |`);
-  }
-  lines.push("");
-
-  // 7. Medals
-  lines.push("<!-- ===== 7. MEDALS ===== -->");
-  lines.push("## Medals");
-  lines.push("");
-  lines.push("| Achievement | Medieval title | Criteria | Status |");
-  lines.push("| --- | --- | --- | --- |");
-  for (const m of medals) {
-    lines.push(`| <img src="assets/current/medal-${m.id}.svg" width="48" height="48" alt="${m.name} medal icon" /> **${m.name}** | ${medievalMedalTitle(m)} | ${m.criteria} | ${m.earned ? "Earned" : "Locked - `TODO(me): not publicly visible yet`"} |`);
-  }
-  lines.push("");
-
-  // 8 & 10. The Chronicle
-  lines.push("<!-- ===== 8 & 10. THE CHRONICLE ===== -->");
-  lines.push("## The Chronicle");
-  lines.push("");
-  lines.push('<div align="center">');
-  lines.push('<img src="assets/current/chronicle.svg" width="840" height="886" alt="Animated GitHub stats, 52-week contribution calendar, recent campaigns, tavern, and the Little Prince resting beside a small fire and rose under glass" />');
-  lines.push("</div>");
-  lines.push("");
-  const langTxt = (stats.languages || []).map((l) => `${l.name} (${Number(l.percent).toFixed(1)}%)`).join(", ") || "None yet";
-  lines.push(`- **Last year:** **${stats.contributions_last_year ?? 0}** contributions · **${stats.commits ?? 0}** commits · **${stats.pull_requests ?? 0}** PRs (**${stats.merge_rate ?? 0}%** merge rate) · **${stats.issues ?? 0}** issues · **${stats.active_days ?? 0}** active days`);
-  lines.push(`- **Inventory:** **${stats.public_repos ?? 0}** public repos · **${stats.stars ?? 0}** stars · **${stats.forks ?? 0}** forks`);
-  lines.push(`- **Top languages:** ${langTxt}`);
-  lines.push(`- **Data source:** \`${stats.source}\` (updated \`${stats.generated_at}\` via \`.github/workflows/update-stats.yml\`)`);
-  lines.push("");
-  lines.push("### Recent Campaigns");
-  lines.push("");
-  lines.push("| Repository | Commits | PRs | Issues | Last Active |");
-  lines.push("| --- | ---: | ---: | ---: | --- |");
-  for (const act of stats.recent_activity || []) {
-    lines.push(`| [${act.repo}](https://github.com/${act.repo}) | ${act.commits ?? 0} | ${act.prs ?? 0} | ${act.issues ?? 0} | ${act.last_date || "-"} |`);
-  }
-  lines.push("");
-
-  // 9. Pinned Banners
-  lines.push("<!-- ===== 9. PINNED BANNERS ===== -->");
-  lines.push("## Pinned Banners");
-  lines.push("");
-  lines.push("<table>");
-  for (let i = 0; i < pins.length; i += 2) {
-    lines.push("<tr>");
-    for (const pr of pins.slice(i, i + 2)) {
-      lines.push('<td width="50%" valign="top">');
-      lines.push(`<h4><a href="${pr.url}">${pr.name}</a></h4>`);
-      lines.push(`<p>${pr.description}</p>`);
-      lines.push(`<sub><code>${pr.language}</code> · ★ ${pr.stars} · ⑂ ${pr.forks}</sub>`);
-      lines.push("</td>");
-    }
-    if (pins.slice(i, i + 2).length === 1) lines.push('<td width="50%"></td>');
-    lines.push("</tr>");
-  }
-  lines.push("</table>");
-  lines.push("");
-  lines.push(`<sub>Pinned repositories cannot be modified via API — set real pins manually on [github.com/${meta.username}](https://github.com/${meta.username}) (see \`TODO.md\`).</sub>`);
-  lines.push("");
-
-  // 11. The Tavern
-  lines.push("<!-- ===== 11. THE TAVERN ===== -->");
-  lines.push("## The Tavern");
-  lines.push("");
-  lines.push(tavern.hobbies);
-  lines.push("");
-  lines.push(`> "${tavern.quote}"${tavern.quote_author ? ` — *${tavern.quote_author}*` : ""}`);
-  lines.push("");
-  lines.push('<div align="center">');
-  lines.push(`<sub>${tavern.closing_line}</sub>`);
-  lines.push("</div>");
-  lines.push("");
-
-  return lines.join("\n");
 }
 
-function main() {
-  const cfg = yaml.load(fs.readFileSync(CONFIG_PATH, "utf8"));
-  const stats = JSON.parse(fs.readFileSync(STATS_PATH, "utf8"));
-  const md = buildReadme(cfg, stats);
-  fs.writeFileSync(OUT_README, md, "utf8");
-  console.log(`Wrote ${OUT_README} (${Buffer.byteLength(md)} bytes)`);
+lines.push("## Featured work", "");
+lines.push(`<a href="${project.url}"><img src="assets/project-remda.svg" width="100%" alt="${project.name}: ${project.summary}" /></a>`, "");
+lines.push(`### [${project.name}](${project.url})`, "");
+lines.push(`${project.description}`, "");
+lines.push(`**${project.status}** · ${(project.stack || []).map(code).join(" · ")}`, "");
+lines.push("## Toolkit", "");
+
+for (const group of skills || []) {
+  lines.push(`**${group.group}**<br />`);
+  lines.push((group.items || []).map(code).join(" · "));
+  lines.push("");
 }
 
-main();
+lines.push("## GitHub activity", "");
+lines.push(`<img src="assets/activity.svg" width="100%" alt="GitHub activity: ${count(stats.contributions_last_year, "contribution")} in the last year, ${count(stats.public_repos, "public repository", "public repositories")}, ${count(stats.stars, "star")}, and language share led by ${(stats.languages || []).slice(0, 3).map((item) => `${item.name} ${item.percent}%`).join(", ")}" />`, "");
+lines.push(`Snapshot: **${generatedAt}** · source: ${stats.source === "github_graphql" ? "GitHub GraphQL" : "public REST snapshot"}.`, "");
+lines.push(`**Contribution record:** ${count(stats.contributions_last_year, "contribution")} · ${count(stats.commits, "commit")} · ${stats.pull_requests ?? 0} PRs (${stats.pull_requests_merged ?? 0} merged, ${stats.merge_rate ?? 0}% merge rate) · ${count(stats.issues, "issue")} · ${count(stats.active_days, "active day")}.`, "");
+lines.push(`**Repository totals:** ${count(stats.public_repos, "public repo")} · ${count(stats.stars, "star")} · ${count(stats.forks, "fork")} · ${stats.following ?? 0} following.`, "");
+if ((stats.recent_activity || []).length) {
+  const recent = stats.recent_activity.slice(0, 3).map((item) => `\`${item.repo}\` — ${count(item.commits, "commit")}, ${item.prs} PRs, ${count(item.issues, "issue")}${item.last_date ? `, active ${item.last_date}` : ""}`).join(" · ");
+  lines.push(`**Recent repositories:** ${recent}`, "");
+}
+
+if (meta.profile_views?.enabled && meta.profile_views?.url) {
+  lines.push(`<img src="${meta.profile_views.url}" alt="Profile views" />`, "");
+}
+
+lines.push("## GitHub achievements", "");
+lines.push("<details>", "<summary>Achievement criteria and current status</summary>", "");
+for (const medal of medals || []) {
+  lines.push(`- **${medal.name}** — ${medal.criteria} · ${medal.earned ? "Earned" : "Not currently unlocked"}`);
+}
+lines.push("", "</details>", "", "## Pinned repository", "");
+for (const repo of pinned || []) {
+  lines.push(`- **[${repo.name}](${repo.url})** — ${repo.description} · ${repo.language} · ★ ${repo.stars} · forks ${repo.forks}`);
+}
+lines.push("", "---", "", "Building useful things, one thoughtful step at a time.", "");
+
+fs.writeFileSync(path.join(ROOT, "README.md"), lines.join("\n"), "utf8");
+console.log(`Wrote ${path.join(ROOT, "README.md")} (${lines.join("\n").length} characters)`);

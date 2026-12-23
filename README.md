@@ -1,199 +1,79 @@
 <!-- Generated from profile.config.yml + data/stats.json via node src/build-readme.js -->
-<!-- ===== 1. BANNER & HERALDRY ===== -->
 <div align="center">
 
-<img src="assets/current/hero.svg" width="830" alt="Animated pixel-art Little Prince with wind-blown hair, warm scarf, tiny circlet, scabbard, and orange tabby cat; updates hourly for WIB (UTC+7)" />
+<img src="assets/hero.svg" width="100%" alt="frwderich — Founder of Syntax Genesis and Network Engineer based in Jakarta, Indonesia; abstract layered sphere and network paths" />
 
-<img src="assets/current/crest.svg" width="580" alt="frwderich (@frwderich) animated heraldic crest" />
+**Building a brighter future with tech.**<br />
+Founder of Syntax Genesis · Network Engineer · AI · Web3 · Blockchain · Jakarta, Indonesia
 
-# frwderich (`@frwderich`)
+Member since 2025 · 2 followers · following 3
 
-**Building a brighter future with tech — Founder of Syntax Genesis · Network Engineer · AI | Web3 | Blockchain**
+[Portfolio ↗](https://linktr.ee/frwderich) &nbsp;·&nbsp; [Instagram ↗](https://instagram.com/frwderich) &nbsp;·&nbsp; [YouTube ↗](https://youtube.com/@frwderich) &nbsp;·&nbsp; [TikTok ↗](https://tiktok.com/@frwderich)
 
-Pronouns: `TODO(me): add pronouns (e.g. he/him)` · Location: **Jakarta, Indonesia** · Followers: **2** · Following: **3**
+</div>
 
-Website: [linktr.ee/frwderich](https://linktr.ee/frwderich)
+## Focus
 
-<a href="https://linktr.ee/frwderich"><img src="assets/current/social-portfolio.svg" width="48" height="48" alt="Portfolio" /> <b>Portfolio</b></a> <span><img src="assets/current/social-linkedin.svg" width="48" height="48" alt="LinkedIn" /> <b>LinkedIn</b></span> <span><img src="assets/current/social-email.svg" width="48" height="48" alt="Email" /> <b>Email</b></span> <a href="https://instagram.com/frwderich"><img src="assets/current/social-instagram.svg" width="48" height="48" alt="Instagram" /> <b>Instagram</b></a> <a href="https://youtube.com/@frwderich"><img src="assets/current/social-youtube.svg" width="48" height="48" alt="YouTube" /> <b>YouTube</b></a> <a href="https://tiktok.com/@frwderich"><img src="assets/current/social-tiktok.svg" width="48" height="48" alt="TikTok" /> <b>TikTok</b></a>
+**Network engineering** — Designing and operating reliable connected systems.
 
-<sub>[Portfolio](https://linktr.ee/frwderich) · LinkedIn: `TODO(me): LinkedIn` · Email: `TODO(me): Email` · [Instagram](https://instagram.com/frwderich) · [YouTube](https://youtube.com/@frwderich) · [TikTok](https://tiktok.com/@frwderich)</sub>
+**Product engineering** — Building useful web products from interface to data.
 
-<sub>Profile views: `TODO(me): enable counter in profile.config.yml (see TODO.md)`</sub>
+**Emerging technology** — Exploring AI, Web3, and blockchain.
+
+## Featured work
+
+<a href="https://github.com/frwderich/remajadanielcws"><img src="assets/project-remda.svg" width="100%" alt="Remda — Remaja Daniel: A digital home for a Christian youth community." /></a>
+
+### [Remda — Remaja Daniel](https://github.com/frwderich/remajadanielcws)
+
+A Christian youth community platform with a Prayer Wall, QR/PIN worship attendance, worship chord library, sermons, Bible devotionals, Bible game, events, and an admin dashboard.
+
+**In progress** · `TypeScript` · `Next.js 16` · `React 19` · `Tailwind CSS` · `Drizzle ORM` · `PostgreSQL`
+
+## Toolkit
+
+**Networks**<br />
+`Network engineering`
+
+**Languages**<br />
+`TypeScript` · `JavaScript` · `CSS`
+
+**Web**<br />
+`Next.js` · `React` · `Tailwind CSS` · `shadcn/ui`
+
+**Data & tools**<br />
+`PostgreSQL` · `Drizzle ORM` · `Git` · `pnpm` · `Vitest` · `Vercel Analytics`
+
+## GitHub activity
+
+<img src="assets/activity.svg" width="100%" alt="GitHub activity: 1 contribution in the last year, 1 public repository, 1 star, and language share led by TypeScript 98.7%, CSS 1.2%, JavaScript 0.1%" />
+
+Snapshot: **December 20, 2026** · source: public REST snapshot.
+
+**Contribution record:** 1 contribution · 1 commit · 0 PRs (0 merged, 0% merge rate) · 0 issues · 1 active day.
+
+**Repository totals:** 1 public repo · 1 star · 0 forks · 3 following.
+
+**Recent repositories:** `frwderich/remajadanielcws` — 1 commit, 0 PRs, 0 issues, active 2026-11-27
+
+## GitHub achievements
 
 <details>
-<summary><b>See the realm at every hour (72s continuous Day Cycle · WIB / UTC+7)</b></summary>
+<summary>Achievement criteria and current status</summary>
 
-<img src="assets/day-cycle.svg" width="820" loading="lazy" alt="72-second continuous color-graded cycle through pagi, siang, sore, and malam WIB" />
-
-<table>
-<tr>
-<td width="50%" align="center"><sub><b>Pagi</b> · 05:00–10:00 WIB<br />Golden wheat meadow</sub></td>
-<td width="50%" align="center"><sub><b>Siang</b> · 10:00–15:00 WIB<br />Pebble toss by the river</sub></td>
-</tr><tr>
-<td width="50%" align="center"><sub><b>Sore</b> · 15:00–18:00 WIB<br />Sunset hilltop and his cat</sub></td>
-<td width="50%" align="center"><sub><b>Malam</b> · 18:00–05:00 WIB<br />Campfire under the stars</sub></td>
-</tr>
-</table>
+- **Pull Shark** — Merged pull requests · Not currently unlocked
+- **YOLO** — Merged a pull request without review · Not currently unlocked
+- **Quickdraw** — Closed an issue or pull request within five minutes · Not currently unlocked
+- **Pair Extraordinaire** — Co-authored a merged pull request · Not currently unlocked
+- **Starstruck** — Created a repository with 16 or more stars · Not currently unlocked
+- **Galaxy Brain** — Accepted answer in Discussions · Not currently unlocked
 
 </details>
 
-</div>
+## Pinned repository
 
-<img src="assets/current/journey.svg" width="830" height="442" alt="Seven animated Journey Path moments: the Little Prince and his cat cross a bridge, pause at a signpost, light a lantern, climb steps, read a map, rest, and chase a butterfly" />
+- **[remajadanielcws](https://github.com/frwderich/remajadanielcws)** — Remda — Remaja Daniel community platform · TypeScript · ★ 1 · forks 0
 
-<!-- ===== 2. CHARACTER SHEET ===== -->
-## Character Sheet
+---
 
-Building a brighter future with tech. Founder of **Syntax Genesis**, working as a **Network Engineer**, and exploring **AI**, **Web3**, and **Blockchain**.
-
-TODO(me): write a 1–2 sentence personal story about what you are building and why.
-
-**Status:** Founder of Syntax Genesis · Network Engineer · TODO(me): add current semester/institution if studying
-
-```yaml
-whoami: "frwderich"
-role: "Network Engineer · Founder of Syntax Genesis"
-direction: "AI · Web3 · Blockchain · Networking"
-also_into: "TODO(me): add side interests (e.g. fullstack, security, homelab)"
-learning_by: "TODO(me): add how you learn best"
-open_to: "Let's connect! (TODO(me): specify internships / freelance / collabs / full-time)"
-contact: "TODO(me): add preferred email or DM channel"
-```
-
-<sub>TODO(me): confirm display name (GitHub profile shows 'frwderich'; commit author shows 'Frederick Conrad Sijabat')</sub>
-
-
-<!-- ===== 3. CURRENT QUESTS ===== -->
-## Current Quests
-
-<img src="assets/current/quests.svg" width="540" height="192" alt="Animated progress board for all current quests" />
-
-- **[Remda — Remaja Daniel](https://github.com/frwderich/remajadanielcws)** — *In progress* · **2 of 5 milestones**: Christian youth community web app (Next.js 16, Drizzle ORM, PostgreSQL): auth & login phase active. <sub>(TODO(me): confirm real milestone count for Remda)</sub>
-
-- **Syntax Genesis** — *TODO(me): status* · **1 of 4 milestones**: TODO(me): add short summary and milestone progress for Syntax Genesis
-
-- **TODO(me): Active Network / AI / Web3 Quest** — *TODO(me): status* · **0 of 4 milestones**: TODO(me): describe another in-progress project or learning goal
-
-<!-- ===== 4. HALL OF DEEDS ===== -->
-## Hall of Deeds
-
-<img src="assets/current/deeds.svg" width="816" height="166" alt="Animated banners for the featured projects" />
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<p><b>Remda — Remaja Daniel</b> — <code>WEB APP</code> · TypeScript · Next.js 16 · React 19 · Tailwind CSS · Drizzle ORM · PostgreSQL<br />Christian youth community platform with Prayer Wall, QR/PIN worship attendance, worship chord library, sermons, Bible devotionals, Bible game, events, and admin dashboard.<br /><a href="https://github.com/frwderich/remajadanielcws">Repo</a></p>
-</td>
-<td width="50%" valign="top">
-<p><b>TODO(me): Featured Project 2</b> — <code>TODO(me)</code> · TODO(me)<br />TODO(me): add a second featured project (e.g. from Syntax Genesis, networking, AI, or Web3).<br /><code>TODO(me): add Repo / Case study / Live links</code></p>
-</td>
-</tr>
-</table>
-
-<details>
-<summary><b>More projects</b></summary>
-
-| Project | Area | Summary |
-| --- | --- | --- |
-| TODO(me): Additional Project | Networking / AI / Web3 | TODO(me): add additional repos, labs, or private-project case studies. |
-
-</details>
-
-<!-- ===== 5. THE ARMORY ===== -->
-## The Armory
-
-<img src="assets/current/armory.svg" width="816" height="264" alt="Animated five-slot medieval armory: shield, blade, banner, vault, and satchel" />
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<p><b>Shield · Networking & Security</b><br /><code>Network Engineering</code> <code>TODO(me): add vendors/tools (e.g. MikroTik, Cisco, Linux, Wireshark, Firewall)</code></p>
-</td>
-<td width="50%" valign="top">
-<p><b>Blade · Languages</b><br /><code>TypeScript</code> <code>JavaScript</code> <code>CSS</code> <code>TODO(me): add other languages (e.g. Python, Solidity, Bash)</code></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<p><b>Banner · Web</b><br /><code>Next.js</code> <code>React</code> <code>Tailwind CSS</code> <code>shadcn/ui</code></p>
-</td>
-<td width="50%" valign="top">
-<p><b>Vault · Backend & Data</b><br /><code>PostgreSQL</code> <code>Drizzle ORM</code> <code>TODO(me): add other backend/chain tools</code></p>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<p><b>Satchel · Tools</b><br /><code>Git</code> <code>pnpm</code> <code>Vitest</code> <code>Vercel Analytics</code> <code>TODO(me): add Docker, CI/CD, AI/Web3 tooling</code></p>
-</td>
-<td width="50%"></td>
-</tr>
-</table>
-
-**Also:** AI · Web3 · Blockchain · TODO(me): add extra tools, frameworks, or protocols
-
-<!-- ===== 6. SCROLLS OF LEARNING ===== -->
-## Scrolls of Learning
-
-<img src="assets/current/education.svg" width="830" alt="Scrolls of Learning — animated education timeline with candle flicker and quill" />
-
-| Years | Institution | Program | Focus |
-| --- | --- | --- | --- |
-| TODO(me): YYYY — present | **TODO(me): Current University / Institution** | TODO(me): Degree / Major | TODO(me): key coursework or specialization |
-| TODO(me): YYYY — YYYY | **TODO(me): Previous School / Vocational High School** | TODO(me): Program / Track | TODO(me): foundational focus |
-
-<!-- ===== 7. MEDALS ===== -->
-## Medals
-
-| Achievement | Medieval title | Criteria | Status |
-| --- | --- | --- | --- |
-| <img src="assets/current/medal-pull-shark.svg" width="48" height="48" alt="Pull Shark medal icon" /> **Pull Shark** | Sea-serpent Pennant | Merged pull requests | Locked - `TODO(me): not publicly visible yet` |
-| <img src="assets/current/medal-yolo.svg" width="48" height="48" alt="YOLO medal icon" /> **YOLO** | Jester's Cap | Merged a PR without review | Locked - `TODO(me): not publicly visible yet` |
-| <img src="assets/current/medal-quickdraw.svg" width="48" height="48" alt="Quickdraw medal icon" /> **Quickdraw** | Crossbow | Closed an issue/PR within 5 min | Locked - `TODO(me): not publicly visible yet` |
-| <img src="assets/current/medal-pair-extraordinaire.svg" width="48" height="48" alt="Pair Extraordinaire medal icon" /> **Pair Extraordinaire** | Crossed Swords | Co-authored a merged PR | Locked - `TODO(me): not publicly visible yet` |
-| <img src="assets/current/medal-starstruck.svg" width="48" height="48" alt="Starstruck medal icon" /> **Starstruck** | Star-crowned Banner | Created a repo with 16+ stars | Locked - `TODO(me): not publicly visible yet` |
-| <img src="assets/current/medal-galaxy-brain.svg" width="48" height="48" alt="Galaxy Brain medal icon" /> **Galaxy Brain** | Astrolabe | Accepted answer in Discussions | Locked - `TODO(me): not publicly visible yet` |
-
-<!-- ===== 8 & 10. THE CHRONICLE ===== -->
-## The Chronicle
-
-<div align="center">
-<img src="assets/current/chronicle.svg" width="840" height="886" alt="Animated GitHub stats, 52-week contribution calendar, recent campaigns, tavern, and the Little Prince resting beside a small fire and rose under glass" />
-</div>
-
-- **Last year:** **1** contributions · **1** commits · **0** PRs (**0%** merge rate) · **0** issues · **1** active days
-- **Inventory:** **1** public repos · **1** stars · **0** forks
-- **Top languages:** TypeScript (98.7%), CSS (1.2%), JavaScript (0.1%)
-- **Data source:** `public_rest_snapshot` (updated `2026-12-20T11:31:49Z` via `.github/workflows/update-stats.yml`)
-
-### Recent Campaigns
-
-| Repository | Commits | PRs | Issues | Last Active |
-| --- | ---: | ---: | ---: | --- |
-| [frwderich/remajadanielcws](https://github.com/frwderich/remajadanielcws) | 1 | 0 | 0 | 2026-11-27 |
-
-<!-- ===== 9. PINNED BANNERS ===== -->
-## Pinned Banners
-
-<table>
-<tr>
-<td width="50%" valign="top">
-<h4><a href="https://github.com/frwderich/remajadanielcws">remajadanielcws</a></h4>
-<p>Remda — Remaja Daniel community web app (Prayer Wall, QR/PIN attendance, chords, sermons, Bible, events, admin dashboard).</p>
-<sub><code>TypeScript</code> · ★ 1 · ⑂ 0</sub>
-</td>
-<td width="50%"></td>
-</tr>
-</table>
-
-<sub>Pinned repositories cannot be modified via API — set real pins manually on [github.com/frwderich](https://github.com/frwderich) (see `TODO.md`).</sub>
-
-<!-- ===== 11. THE TAVERN ===== -->
-## The Tavern
-
-TODO(me): share what you do outside the terminal (music, games, coffee, reading, sports, etc.)
-
-> "TODO(me): add a favorite quote"
-
-<div align="center">
-<sub>Still wandering. Still building. One commit at a time.</sub>
-</div>
+Building useful things, one thoughtful step at a time.

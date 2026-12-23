@@ -1,37 +1,30 @@
-# Building & Previewing Locally
+# Profile build and preview
 
-## Prerequisites
-- **Node.js ≥ 20** (tested on Node 26)
-- OFL fonts are already bundled in `src/fonts/` solely for build-time `<path>` outlining via `opentype.js`.
+## Build
 
-## Commands
-```bash
-# Install dependencies (once)
-npm install
+Install the project dependencies once, then regenerate the visual assets and profile text:
 
-# Build all 4 phase variants (pagi/siang/sore/malam), day-cycle.svg, and sync assets/current/
+```sh
+npm ci
 npm run build
-
-# Rebuild README.md and TODO.md after editing profile.config.yml
 npm run build:readme
 npm run todo
-
-# Manually preview any time-of-day phase locally
-node src/select-phase.js --phase pagi
-node src/select-phase.js --phase siang
-node src/select-phase.js --phase sore
-node src/select-phase.js --phase malam
-
-# Fetch live GitHub GraphQL stats (falls back to data/stats.json if token missing)
-GITHUB_TOKEN=ghp_xxx node src/fetch-stats.js
-npm run build
-
-# Lint all SVGs for forbidden tags, external URLs, crispEdges, and size budgets
 npm run lint:svg
-
-# Verify animation motion & zero console errors on Chromium, Firefox, and WebKit
 npm run verify
 ```
 
-## Editing Personal Data
-All text, links, quests, projects, skills, education, medals, pinned repos, and quotes live in **`profile.config.yml`**. After editing it, run `npm run build && npm run build:readme && npm run todo && npm run lint:svg`.
+The profile data lives in `profile.config.yml`; the public GitHub statistics snapshot lives in `data/stats.json`.
+
+## Visual inspection
+
+```sh
+npm run preview
+```
+
+This renders `README.md` with GitHub's Markdown API, embeds the local SVGs, checks image loading and horizontal overflow at desktop and mobile widths, and saves screenshots to `tools/verify-out/`.
+
+## GitHub rendering limits
+
+The README is rendered by GitHub's Markdown service, not as a standalone webpage. Its HTML sanitizer removes site CSS and JavaScript. GitHub's SVG documentation also says inline SVG scripting and animation are unsupported. The profile therefore uses static SVG panels: layered geometry, gradients, highlights, and perspective remain visible as a complete design even when no motion runs. It does not rely on hover CSS, JavaScript, external fonts, filters, or remote image assets.
+
+The daily workflow refreshes the available public statistics and rebuilds the assets and README. No hourly scene or phase switching is used.

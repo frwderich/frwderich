@@ -1,45 +1,47 @@
-name: Update Chronicle Stats
+name: Refresh profile statistics
 
 on:
   schedule:
-    - cron: "15 1 * * *" # daily 08:15 WIB
+    - cron: "15 1 * * *" # 08:15 WIB
   workflow_dispatch:
 
 permissions:
   contents: write
 
 jobs:
-  update-stats:
+  refresh:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout repository
+      - name: Check out profile
         uses: actions/checkout@v4
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: "22"
+          cache: npm
 
       - name: Install dependencies
-        run: npm ci --no-audit --no-fund || npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
 
-      - name: Fetch GraphQL stats & rebuild animated SVGs + README
+      - name: Refresh data and rebuild profile
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           node src/fetch-stats.js
-          node src/build.js
-          node src/build-readme.js
-          node tools/lint-svg.mjs
+          npm run build
+          npm run build:readme
+          npm run lint:svg
+          npm run verify
 
-      - name: Commit only if changed
+      - name: Commit if profile data changed
         run: |
           if git diff --quiet data/stats.json assets/ README.md; then
-            echo "Stats, SVGs, and README unchanged; nothing to commit."
+            echo "Profile data and assets are unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/stats.json assets/ README.md
-          git commit -m "chore(stats): refresh GraphQL chronicle and contribution journey SVGs"
+          git commit -m "chore(profile): refresh public stats and visuals"
           git push

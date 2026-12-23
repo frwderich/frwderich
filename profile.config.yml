@@ -1,227 +1,103 @@
-# ==============================================================================
-# profile.config.yml — Single source of truth for frwderich's GitHub profile
-# Edit this file to update text, links, quests, projects, skills, or education,
-# then run: python scripts/build_readme.py
-# ==============================================================================
-
 meta:
   username: frwderich
   repo: frwderich/frwderich
-  timezone: Asia/Jakarta   # WIB (UTC+7)
+  timezone: Asia/Jakarta
   profile_views:
-    enabled: false         # Optional: set true + choose provider (see TODO.md)
-    url: ""                # e.g. https://komarev.com/ghpvc/?username=frwderich&...
+    enabled: false
+    url: ""
 
 identity:
   name: frwderich
-  # Note: public commit author on remajadanielcws is "Frederick Conrad Sijabat".
-  # Confirm which display name you prefer.
-  display_name_note: "TODO(me): confirm display name (GitHub profile shows 'frwderich'; commit author shows 'Frederick Conrad Sijabat')"
   handle: "@frwderich"
-  pronouns: "TODO(me): add pronouns (e.g. he/him)"
-  tagline: "Building a brighter future with tech — Founder of Syntax Genesis · Network Engineer · AI | Web3 | Blockchain"
+  tagline: "Building a brighter future with tech."
+  role: "Founder of Syntax Genesis · Network Engineer"
+  interests: "AI · Web3 · Blockchain"
   location: "Jakarta, Indonesia"
-  followers: 2
-  following: 3
-  joined: "2025-05-15"
-  website: "https://linktr.ee/frwderich"
-  website_label: "linktr.ee/frwderich"
+  member_since: "2025"
   socials:
     - label: Portfolio
-      text: "linktr.ee/frwderich"
       url: "https://linktr.ee/frwderich"
-      icon: portfolio
-      status: verified
-    - label: LinkedIn
-      text: "TODO(me): LinkedIn"
-      url: ""
-      icon: linkedin
-      status: placeholder
-    - label: Email
-      text: "TODO(me): Email"
-      url: ""
-      icon: email
-      status: placeholder
     - label: Instagram
-      text: "@frwderich"
       url: "https://instagram.com/frwderich"
-      icon: instagram
-      status: verified
     - label: YouTube
-      text: "@frwderich"
       url: "https://youtube.com/@frwderich"
-      icon: youtube
-      status: verified
     - label: TikTok
-      text: "@frwderich"
       url: "https://tiktok.com/@frwderich"
-      icon: tiktok
-      status: verified
 
-about:
-  bio:
-    - "Building a brighter future with tech. Founder of **Syntax Genesis**, working as a **Network Engineer**, and exploring **AI**, **Web3**, and **Blockchain**."
-    - "TODO(me): write a 1–2 sentence personal story about what you are building and why."
-  status: "Founder of Syntax Genesis · Network Engineer · TODO(me): add current semester/institution if studying"
-  character_sheet:
-    whoami: frwderich
-    role: "Network Engineer · Founder of Syntax Genesis"
-    direction: "AI · Web3 · Blockchain · Networking"
-    also_into: "TODO(me): add side interests (e.g. fullstack, security, homelab)"
-    learning_by: "TODO(me): add how you learn best"
-    open_to: "Let's connect! (TODO(me): specify internships / freelance / collabs / full-time)"
-    contact: "TODO(me): add preferred email or DM channel"
+focus:
+  - title: "Network engineering"
+    detail: "Designing and operating reliable connected systems."
+    signal: "NETWORKS"
+  - title: "Product engineering"
+    detail: "Building useful web products from interface to data."
+    signal: "SOFTWARE"
+  - title: "Emerging technology"
+    detail: "Exploring AI, Web3, and blockchain."
+    signal: "RESEARCH"
 
-quests:
-  # Current in-progress work with milestone progress bars (done / total).
-  # Only facts from remajadanielcws are pre-filled; edit or add your real quests.
-  - icon: shield
-    title: "Remda — Remaja Daniel"
-    status: "In progress"
-    done: 2
-    total: 5
-    summary: "Christian youth community web app (Next.js 16, Drizzle ORM, PostgreSQL): auth & login phase active."
-    note: "TODO(me): confirm real milestone count for Remda"
-    url: "https://github.com/frwderich/remajadanielcws"
-  - icon: scroll
-    title: "Syntax Genesis"
-    status: "TODO(me): status"
-    done: 1
-    total: 4
-    summary: "TODO(me): add short summary and milestone progress for Syntax Genesis"
-    note: "placeholder"
-    url: ""
-  - icon: sword
-    title: "TODO(me): Active Network / AI / Web3 Quest"
-    status: "TODO(me): status"
-    done: 0
-    total: 4
-    summary: "TODO(me): describe another in-progress project or learning goal"
-    note: "placeholder"
-    url: ""
+featured_project:
+  name: "Remda — Remaja Daniel"
+  category: "Community platform"
+  status: "In progress"
+  url: "https://github.com/frwderich/remajadanielcws"
+  summary: "A digital home for a Christian youth community."
+  description: "A Christian youth community platform with a Prayer Wall, QR/PIN worship attendance, worship chord library, sermons, Bible devotionals, Bible game, events, and an admin dashboard."
+  stack:
+    - TypeScript
+    - Next.js 16
+    - React 19
+    - Tailwind CSS
+    - Drizzle ORM
+    - PostgreSQL
 
-featured_projects:
-  - icon: tower
-    title: "Remda — Remaja Daniel"
-    category: "WEB APP"
-    stack:
+skills:
+  - group: "Networks"
+    items:
+      - Network engineering
+  - group: "Languages"
+    items:
       - TypeScript
-      - Next.js 16
-      - React 19
+      - JavaScript
+      - CSS
+  - group: "Web"
+    items:
+      - Next.js
+      - React
       - Tailwind CSS
-      - Drizzle ORM
+      - shadcn/ui
+  - group: "Data & tools"
+    items:
       - PostgreSQL
-    description: "Christian youth community platform with Prayer Wall, QR/PIN worship attendance, worship chord library, sermons, Bible devotionals, Bible game, events, and admin dashboard."
-    links:
-      repo: "https://github.com/frwderich/remajadanielcws"
-      case_study: ""
-      live: ""
-  - icon: scroll
-    title: "TODO(me): Featured Project 2"
-    category: "TODO(me)"
-    stack:
-      - "TODO(me)"
-    description: "TODO(me): add a second featured project (e.g. from Syntax Genesis, networking, AI, or Web3)."
-    links:
-      repo: ""
-      case_study: ""
-      live: ""
-
-more_projects:
-  - project: "TODO(me): Additional Project"
-    area: "Networking / AI / Web3"
-    summary: "TODO(me): add additional repos, labs, or private-project case studies."
-    url: ""
-
-armory:
-  # Grouped into medieval equipment slots.
-  # Items under Languages/Web/Backend/Tools include verified deps from remajadanielcws.
-  # Please prune or expand every slot to reflect your full personal stack.
-  slots:
-    - slot: "Shield · Networking & Security"
-      icon: shield
-      items:
-        - "Network Engineering"
-        - "TODO(me): add vendors/tools (e.g. MikroTik, Cisco, Linux, Wireshark, Firewall)"
-    - slot: "Blade · Languages"
-      icon: sword
-      items:
-        - TypeScript
-        - JavaScript
-        - CSS
-        - "TODO(me): add other languages (e.g. Python, Solidity, Bash)"
-    - slot: "Banner · Web"
-      icon: banner
-      items:
-        - Next.js
-        - React
-        - Tailwind CSS
-        - shadcn/ui
-    - slot: "Vault · Backend & Data"
-      icon: vault
-      items:
-        - PostgreSQL
-        - Drizzle ORM
-        - "TODO(me): add other backend/chain tools"
-    - slot: "Satchel · Tools"
-      icon: satchel
-      items:
-        - Git
-        - pnpm
-        - Vitest
-        - Vercel Analytics
-        - "TODO(me): add Docker, CI/CD, AI/Web3 tooling"
-  also: "AI · Web3 · Blockchain · TODO(me): add extra tools, frameworks, or protocols"
-
-education:
-  - institution: "TODO(me): Current University / Institution"
-    program: "TODO(me): Degree / Major"
-    years: "TODO(me): YYYY — present"
-    focus: "TODO(me): key coursework or specialization"
-  - institution: "TODO(me): Previous School / Vocational High School"
-    program: "TODO(me): Program / Track"
-    years: "TODO(me): YYYY — YYYY"
-    focus: "TODO(me): foundational focus"
+      - Drizzle ORM
+      - Git
+      - pnpm
+      - Vitest
+      - Vercel Analytics
 
 medals:
-  # Public GitHub achievements were not visible/earned yet during automated check.
-  # Update earned: true once unlocked on your GitHub profile.
-  - id: pull-shark
-    name: "Pull Shark"
+  - name: "Pull Shark"
     criteria: "Merged pull requests"
     earned: false
-  - id: yolo
-    name: "YOLO"
-    criteria: "Merged a PR without review"
+  - name: "YOLO"
+    criteria: "Merged a pull request without review"
     earned: false
-  - id: quickdraw
-    name: "Quickdraw"
-    criteria: "Closed an issue/PR within 5 min"
+  - name: "Quickdraw"
+    criteria: "Closed an issue or pull request within five minutes"
     earned: false
-  - id: pair-extraordinaire
-    name: "Pair Extraordinaire"
-    criteria: "Co-authored a merged PR"
+  - name: "Pair Extraordinaire"
+    criteria: "Co-authored a merged pull request"
     earned: false
-  - id: starstruck
-    name: "Starstruck"
-    criteria: "Created a repo with 16+ stars"
+  - name: "Starstruck"
+    criteria: "Created a repository with 16 or more stars"
     earned: false
-  - id: galaxy-brain
-    name: "Galaxy Brain"
+  - name: "Galaxy Brain"
     criteria: "Accepted answer in Discussions"
     earned: false
 
 pinned_repos:
-  # Pinned repos cannot be modified via GitHub API; set real pins on github.com/frwderich.
   - name: "remajadanielcws"
     url: "https://github.com/frwderich/remajadanielcws"
-    description: "Remda — Remaja Daniel community web app (Prayer Wall, QR/PIN attendance, chords, sermons, Bible, events, admin dashboard)."
+    description: "Remda — Remaja Daniel community platform"
     language: "TypeScript"
     stars: 1
     forks: 0
-
-tavern:
-  hobbies: "TODO(me): share what you do outside the terminal (music, games, coffee, reading, sports, etc.)"
-  quote: "TODO(me): add a favorite quote"
-  quote_author: ""
-  closing_line: "Still wandering. Still building. One commit at a time."
