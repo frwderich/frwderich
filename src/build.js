@@ -1,6 +1,5 @@
 #!/usr/bin/env node
-// Build every animated SVG across all 4 WIB phase palettes into assets/variants/<phase>/,
-// plus assets/day-cycle.svg, then sync assets/current/ to the current WIB phase.
+// Build eight animated panel assets plus configured medieval icons for each WIB phase.
 
 import fs from "node:fs";
 import path from "node:path";
@@ -8,6 +7,7 @@ import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
 
 import { PHASES, PALETTES } from "./core/palettes.js";
+import { svgDoc } from "./core/svg.js";
 import { buildPagi } from "./scenes/pagi.js";
 import { buildSiang } from "./scenes/siang.js";
 import { buildSore } from "./scenes/sore.js";
@@ -31,75 +31,138 @@ const HERO_BUILDERS = {
   malam: buildMalam,
 };
 
+function compactSvg(content) {
+  return content
+    .replace(/<!--[\s\S]*?-->/g, "")
+    .replace(/<style>([\s\S]*?)<\/style>/g, (_, css) => `<style>${css.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).join(" ")}</style>`)
+    .replace(/>\s+</g, "><")
+    .trim();
+}
+
 function writeSvg(dir, filename, content) {
   fs.mkdirSync(dir, { recursive: true });
-  fs.writeFileSync(path.join(dir, filename), content, "utf8");
+  fs.writeFileSync(path.join(dir, filename), compactSvg(content), "utf8");
+}
+
+function composeSvgs({ width, height, title, items }) {
+  const body = items.map(({ svg, x, y, width: itemWidth, height: itemHeight }, index) => {
+    const root = svg.match(/^<svg\b([^>]*)>/);
+    const viewBox = root?.[1].match(/\bviewBox="([^"]+)"/)?.[1];
+    if (!root || !viewBox) throw new Error(`Cannot compose SVG without root viewBox: ${title}`);
+
+    const definitions = svg.match(/<defs>([\s\S]*?)<\/defs>/)?.[1] || "";
+    let content = svg.slice(root[0].length, svg.lastIndexOf("</svg>"));
+    content = content
+      .replace(/<title>[\s\S]*?<\/title>/, "")
+      .replace(/<defs>[\s\S]*?<\/defs>/, "")
+      .replace(/<style>[\s\S]*?<\/style>/, "")
+      .trim();
+
+    const prefix = `part-${index}`;
+    const namespace = (value) => value
+      .replace(/\bid="([^"]+)"/g, (_, id) => `id="${prefix}-${id}"`)
+      .replace(/url\(#([^)]+)\)/g, (_, id) => `url(#${prefix}-${id})`)
+      .replace(/(href|xlink:href)="#([^"]+)"/g, (_, attr, id) => `${attr}="#${prefix}-${id}"`);
+
+    return `<svg x="${x}" y="${y}" width="${itemWidth}" height="${itemHeight}" viewBox="${viewBox}"><defs>${namespace(definitions)}</defs>${namespace(content)}</svg>`;
+  }).join("");
+
+  return svgDoc({ w: width, h: height, vw: width, vh: height, title, body });
+}
+
+function buildVariant(phase, cfg, stats) {
+  const p = PALETTES[phase];
+  const dir = path.join(VARIANTS_DIR, phase);
+  const keep = new Set();
+  const write = (filename, content) => {
+    writeSvg(dir, filename, content);
+    keep.add(filename);
+  };
+
+  write("hero.svg", HERO_BUILDERS[phase]());
+  write("crest.svg", buildCrest(p, { name: cfg.identity.name, handle: cfg.identity.handle }));
+
+  const dividers = Object.values(buildDividers(p));
+  write("journey.svg", composeSvgs({
+    width: 840,
+    height: dividers.length * 64,
+    title: "Seven animated journey moments with the Little Prince and his cat",
+    items: dividers.map((svg, i) => ({ svg, x: 0, y: i * 64, width: 840, height: 64 })),
+  }));
+
+  const quests = (cfg.quests || []).map((q, i) => buildQuestBar(p, q, i + 1));
+  write("quests.svg", composeSvgs({
+    width: 540,
+    height: Math.max(1, quests.length) * 64,
+    title: "Animated current quest milestone board",
+    items: quests.map((svg, i) => ({ svg, x: 0, y: i * 64, width: 540, height: 64 })),
+  }));
+
+  const deeds = (cfg.featured_projects || []).map((project, i) => buildDeedCard(p, project, i + 1));
+  write("deeds.svg", composeSvgs({
+    width: 816,
+    height: Math.max(1, Math.ceil(deeds.length / 2)) * 166,
+    title: "Animated hall of deeds project banners",
+    items: deeds.map((svg, i) => ({ svg, x: (i % 2) * 408, y: Math.floor(i / 2) * 166, width: 408, height: 166 })),
+  }));
+
+  const armory = (cfg.armory?.slots || []).map((slot, i) => buildArmorySlot(p, slot, i));
+  write("armory.svg", composeSvgs({
+    width: 816,
+    height: Math.max(1, Math.ceil(armory.length / 2)) * 88,
+    title: "Animated five-slot medieval armory",
+    items: armory.map((svg, i) => ({ svg, x: (i % 2) * 408, y: Math.floor(i / 2) * 88, width: 408, height: 88 })),
+  }));
+
+  write("education.svg", buildEducation(p, cfg.education || []));
+
+  const overview = buildStatsOverview(p, stats);
+  const languages = buildStatsLanguages(p, stats);
+  const activity = buildStatsActivity(p, stats);
+  const contribution = buildContributionJourney(p, stats);
+  const tavern = buildTavern(p, {
+    quote: cfg.tavern.quote,
+    closing: cfg.tavern.quote_author ? `— ${cfg.tavern.quote_author}` : "",
+  });
+  const footer = buildFooter(p, { closingLine: cfg.tavern.closing_line });
+  write("chronicle.svg", composeSvgs({
+    width: 840,
+    height: 886,
+    title: "Animated contribution chronicle, stats, tavern, and closing campfire",
+    items: [
+      { svg: overview, x: 0, y: 0, width: 480, height: 224 },
+      { svg: languages, x: 480, y: 0, width: 336, height: 224 },
+      { svg: contribution, x: 0, y: 224, width: 840, height: 186 },
+      { svg: activity, x: 0, y: 410, width: 840, height: 128 },
+      { svg: tavern, x: 0, y: 538, width: 840, height: 220 },
+      { svg: footer, x: 0, y: 758, width: 840, height: 128 },
+    ],
+  }));
+
+  for (const social of cfg.identity.socials || []) {
+    write(`social-${social.icon}.svg`, buildSocialButton(p, social));
+  }
+  for (const [index, medal] of (cfg.medals || []).entries()) {
+    write(`medal-${medal.id}.svg`, buildMedal(p, medal, index));
+  }
+
+  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".svg") || keep.has(entry.name)) continue;
+    const stale = path.resolve(dir, entry.name);
+    if (path.dirname(stale) === path.resolve(dir)) fs.rmSync(stale);
+  }
+  console.log(`Built variant: assets/variants/${phase}/ (${keep.size} SVGs)`);
 }
 
 function main() {
   const cfg = yaml.load(fs.readFileSync(CONFIG_PATH, "utf8"));
   const stats = JSON.parse(fs.readFileSync(STATS_PATH, "utf8"));
 
-  // Build continuous 72s Day Cycle SVG
   writeSvg(path.join(ROOT, "assets"), "day-cycle.svg", buildDayCycle());
   console.log("Built assets/day-cycle.svg");
 
-  for (const phase of PHASES) {
-    const p = PALETTES[phase];
-    const dir = path.join(VARIANTS_DIR, phase);
+  for (const phase of PHASES) buildVariant(phase, cfg, stats);
 
-    // Hero scene
-    writeSvg(dir, "hero.svg", HERO_BUILDERS[phase]());
-
-    // Chrome: crest, raven social buttons, horizon footer
-    writeSvg(dir, "crest.svg", buildCrest(p, { name: cfg.identity.name, handle: cfg.identity.handle }));
-    for (const s of cfg.identity.socials || []) {
-      writeSvg(dir, `social-${s.icon}.svg`, buildSocialButton(p, s));
-    }
-    writeSvg(dir, "footer.svg", buildFooter(p, { closingLine: cfg.tavern.closing_line }));
-
-    // 7 unique Journey Path dividers
-    const dividers = buildDividers(p);
-    for (const [k, svg] of Object.entries(dividers)) {
-      writeSvg(dir, `divider-${k}.svg`, svg);
-    }
-
-    // Current Quests scroll progress bars
-    (cfg.quests || []).forEach((q, i) => {
-      writeSvg(dir, `quest-${i + 1}.svg`, buildQuestBar(p, q, i + 1));
-    });
-
-    // Hall of Deeds project banner cards
-    (cfg.featured_projects || []).forEach((proj, i) => {
-      writeSvg(dir, `deed-${i + 1}.svg`, buildDeedCard(p, proj, i + 1));
-    });
-
-    // Armory equipment slots
-    (cfg.armory?.slots || []).forEach((sl, i) => {
-      writeSvg(dir, `armory-${i + 1}.svg`, buildArmorySlot(p, sl, i));
-    });
-
-    // Scrolls of Learning timeline
-    writeSvg(dir, "education.svg", buildEducation(p, cfg.education || []));
-
-    // Medals
-    (cfg.medals || []).forEach((m, i) => {
-      writeSvg(dir, `medal-${m.id}.svg`, buildMedal(p, m, i));
-    });
-
-    // Stats & Contribution Journey Calendar
-    writeSvg(dir, "stats-overview.svg", buildStatsOverview(p, stats));
-    writeSvg(dir, "stats-languages.svg", buildStatsLanguages(p, stats));
-    writeSvg(dir, "stats-activity.svg", buildStatsActivity(p, stats));
-    writeSvg(dir, "contribution-journey.svg", buildContributionJourney(p, stats));
-
-    // Tavern interior
-    writeSvg(dir, "tavern.svg", buildTavern(p, { quote: cfg.tavern.quote, closing: cfg.tavern.quote_author ? `— ${cfg.tavern.quote_author}` : "" }));
-
-    console.log(`Built variant: assets/variants/${phase}/ (${fs.readdirSync(dir).length} SVGs)`);
-  }
-
-  // Sync assets/current/ to current WIB phase
   const res = syncPhase();
   console.log(`Synced assets/current/ -> ${res.phase} (WIB hour=${String(res.hour).padStart(2, "0")}, changed=${res.changed})`);
 }

@@ -48,6 +48,15 @@ export function syncPhase({ phase = null, hour = null } = {}) {
       changed = true;
     }
   }
+  const keep = new Set(files);
+  for (const entry of fs.readdirSync(CURRENT_DIR, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".svg") || keep.has(entry.name)) continue;
+    const stale = path.resolve(CURRENT_DIR, entry.name);
+    if (path.dirname(stale) === path.resolve(CURRENT_DIR)) {
+      fs.rmSync(stale);
+      changed = true;
+    }
+  }
   return { phase: target, hour: hr, changed, count: files.length };
 }
 

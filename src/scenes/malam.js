@@ -8,8 +8,8 @@
 
 import { PALETTES } from "../core/palettes.js";
 import { svgDoc, pixelClipDef, smilTransform, smilAnim, easeSplines, frameCycle } from "../core/svg.js";
-import { pxRect, pxSkyDither, pxCircle, pxEllipse, pxHill, pxPine, pxStars, pxMote, pxFrame } from "../core/pixel.js";
-import { renderKnightSit, drawKiteShield, drawSword } from "../rig/knight.js";
+import { pxRect, pxSkyDither, pxCircle, pxEllipse, pxHill, pxPine, pxStars, pxMote, pxPrinceStar, pxRoseDome, pxFrame } from "../core/pixel.js";
+import { renderPrinceSit, drawBuckler } from "../rig/prince.js";
 import { renderCatCurl } from "../rig/cat.js";
 
 const VW = 280;
@@ -43,8 +43,8 @@ export function buildMalam() {
     dur: DUR,
   });
 
-  // Knight arm choreography (anatomically correct!):
-  // Shoulder pivot at (3, -12) in knight local space (knight sits at 114, 77).
+  // Prince arm choreography (anatomically correct!):
+  // Shoulder pivot at (3, -12) in prince local space (prince sits at 114, 77).
   // Negative rotation = counter-clockwise = REACHES FORWARD/RIGHT/UP toward woodpile & campfire!
   const reachKT = "0;0.14;0.165;0.195;0.225;0.26;0.31;0.34;0.36;0.38;0.40;0.43;0.455;0.485;0.515;0.55;0.73;0.76;0.79;0.82;0.86;1";
   const armRotVals = [
@@ -76,7 +76,7 @@ export function buildMalam() {
   const logOpVals = "0;0;1;1;0;0;1;1;0;0;1;1;0;0;0;0";
   const logOpKT   = "0;0.160;0.168;0.208;0.220;0.450;0.458;0.498;0.510;0.755;0.763;0.805;0.818;0.880;0.940;1";
 
-  const knightArm = `
+  const princeArm = `
     <g>
       ${smilTransform({
         type: "rotate",
@@ -102,10 +102,10 @@ export function buildMalam() {
     </g>
   `;
 
-  // Knight head gazes at fire -> looks up at shooting star (0.60-0.71) -> nods off dozing (0.92)
-  const knightHeadAnim = smilTransform({
+  // The Little Prince glances at the fire, looks to his star, then nods once.
+  const princeHeadAnim = smilTransform({
     type: "rotate",
-    values: "6 0 0;2 0 0;6 0 0;0 0 0;6 0 0;-20 0 0;-18 0 0;4 0 0;12 0 0;6 0 0",
+    values: "6 0 -28;2 0 -28;6 0 -28;0 0 -28;6 0 -28;-20 0 -28;-18 0 -28;4 0 -28;12 0 -28;6 0 -28",
     keyTimes: "0;0.18;0.28;0.47;0.56;0.60;0.71;0.79;0.92;1",
     keySplines: easeSplines(9),
     dur: DUR,
@@ -239,6 +239,7 @@ export function buildMalam() {
     <!-- Sky & Stars -->
     ${sky.body}
     ${pxStars(40, { w: VW, maxH: 52, color: "#dce6f5" })}
+    ${pxPrinceStar(204, 13, { color: "#f1e6c8", dur: "9.4s", begin: "0.6s" })}
     ${shootingStar}
 
     <!-- Crescent pixel moon -->
@@ -272,7 +273,7 @@ export function buildMalam() {
     ${pxPine(p, { x: 256, y: 80, h: 46, color: p.tree, rim: p.tabardHi, rimSide: "left", sway: true, swayDur: "7.8s" })}
     ${pxPine(p, { x: 274, y: 84, h: 54, color: p.tree })}
 
-    <!-- Mossy fallen log behind knight -->
+    <!-- Mossy fallen log behind prince -->
     <g transform="translate(92 71)">
       ${pxRect(0, 0, 38, 9, "#3a2a23")}
       ${pxRect(2, 0, 32, 2, "#334538")}
@@ -281,7 +282,7 @@ export function buildMalam() {
       <g opacity="0.5">${lightSwellOp}${pxRect(39, 1, 1, 7, p.rim)}</g>
     </g>
 
-    <!-- Woodpile right side of knight (source of the 3 logs!) -->
+    <!-- Woodpile right side of prince (source of the 3 logs!) -->
     <g transform="translate(133 76)">
       ${pxEllipse(0, 3, 6, 1, p.shadow, { opacity: 0.65 })}
       ${pxRect(-5, 0, 9, 2, "#4f3323")}
@@ -294,22 +295,21 @@ export function buildMalam() {
     ${pxEllipse(116, 82, 18, 2, p.shadow, { opacity: 0.72 })}
     ${pxEllipse(156, 82, 12, 2, p.shadow, { opacity: 0.65 })}
 
-    <!-- Planted sword & leaning kite shield -->
-    ${drawSword(p, { x: 88, y: 68, rot: 2, gleam: true })}
-    ${pxRect(86, 81, 5, 1, "#212926")}
-    ${drawKiteShield(p, { x: 98, y: 74, rot: -10 })}
+    <!-- Small round buckler and the Prince's rose under glass -->
+    ${drawBuckler(p, { x: 98, y: 74, rot: -10, scale: 0.85 })}
+    ${pxRoseDome(p, 184, 83)}
 
-    <!-- Seated knight: 3 firewood drops, stoking, stargazing & dozing -->
-    ${renderKnightSit(p, {
+    <!-- Seated prince: 3 firewood drops, stoking, stargazing & dozing -->
+    ${renderPrinceSit(p, {
       x: 114,
       y: 77,
       rimSide: "right",
-      headAnim: knightHeadAnim,
-      frontArmContent: knightArm,
+      headAnim: princeHeadAnim,
+      frontArmContent: princeArm,
       fireRimOpacityAnim: lightSwellOp,
     })}
 
-    <!-- Curled orange tabby cat warming against knight's leg -->
+    <!-- Curled orange tabby cat warming against prince's leg -->
     ${renderCatCurl(p, { x: 130, y: 81, facing: 1, breathDur: "3.4s", headLiftAnim: catHeadLift })}
 
     <!-- Campfire ring, logs, smoke, layered flame & sparks -->
@@ -344,7 +344,7 @@ export function buildMalam() {
     h: H,
     vw: VW,
     vh: VH,
-    title: "Malam (18:00-05:00 WIB): Pixel-art starry forest campfire — knight feeds three logs to the fire with flaring sparks and warm light swells, stokes embers, watches a shooting star, and dozes beside his sleeping orange tabby cat.",
+    title: "Malam (18:00-05:00 WIB): Little Prince adds three logs to a forest campfire, looks up at his star, then nods beside his sleeping orange tabby cat and rose under glass.",
     defs,
     body,
   });

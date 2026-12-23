@@ -6,6 +6,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import yaml from "js-yaml";
+import { medievalMedalTitle } from "./core/medals.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CONFIG_PATH = path.join(ROOT, "profile.config.yml");
@@ -23,7 +24,7 @@ function buildReadme(cfg, stats) {
   lines.push('<div align="center">');
   lines.push("");
   lines.push(
-    `<img src="assets/current/hero.svg" width="830" alt="Animated medieval vector scene — lonely knight in a faded-blue tabard with his warm orange tabby cat; updates hourly for WIB (UTC+7)" />`
+    `<img src="assets/current/hero.svg" width="830" alt="Animated pixel-art Little Prince with wind-blown hair, warm scarf, tiny circlet, scabbard, and orange tabby cat; updates hourly for WIB (UTC+7)" />`
   );
   lines.push("");
   lines.push(`<img src="assets/current/crest.svg" width="580" alt="${ident.name} (${ident.handle}) animated heraldic crest" />`);
@@ -39,10 +40,11 @@ function buildReadme(cfg, stats) {
   lines.push(`Website: [${ident.website_label}](${ident.website})`);
   lines.push("");
 
-  // Animated Raven Post social buttons
+  // The phase-specific medieval medallions keep each platform label visible.
   const socImgs = (ident.socials || []).map((s) => {
-    const img = `<img src="assets/current/social-${s.icon}.svg" height="36" alt="${s.status === "placeholder" ? s.text : `${s.label}: ${s.text}`}" />`;
-    return s.url ? `<a href="${s.url}">${img}</a>` : img;
+    const img = `<img src="assets/current/social-${s.icon}.svg" width="48" height="48" alt="${s.label}" />`;
+    const card = `${img} <b>${s.label}</b>`;
+    return s.url ? `<a href="${s.url}">${card}</a>` : `<span>${card}</span>`;
   });
   lines.push(socImgs.join(" "));
   lines.push("");
@@ -63,16 +65,16 @@ function buildReadme(cfg, stats) {
   lines.push("<summary><b>See the realm at every hour (72s continuous Day Cycle · WIB / UTC+7)</b></summary>");
   lines.push("");
   lines.push(
-    '<img src="assets/day-cycle.svg" width="820" alt="72-second continuous color-graded cycle through pagi, siang, sore, and malam WIB" />'
+    '<img src="assets/day-cycle.svg" width="820" loading="lazy" alt="72-second continuous color-graded cycle through pagi, siang, sore, and malam WIB" />'
   );
   lines.push("");
   lines.push("<table>");
   lines.push("<tr>");
-  lines.push('<td width="50%" align="center"><img src="assets/variants/pagi/hero.svg" width="390" alt="Pagi (05:00-10:00 WIB): misty sunrise meadow" /><br /><sub><b>Pagi</b> · 05:00–10:00 WIB</sub></td>');
-  lines.push('<td width="50%" align="center"><img src="assets/variants/siang/hero.svg" width="390" alt="Siang (10:00-15:00 WIB): quiet river bank" /><br /><sub><b>Siang</b> · 10:00–15:00 WIB</sub></td>');
+  lines.push('<td width="50%" align="center"><sub><b>Pagi</b> · 05:00–10:00 WIB<br />Golden wheat meadow</sub></td>');
+  lines.push('<td width="50%" align="center"><sub><b>Siang</b> · 10:00–15:00 WIB<br />Pebble toss by the river</sub></td>');
   lines.push("</tr><tr>");
-  lines.push('<td width="50%" align="center"><img src="assets/variants/sore/hero.svg" width="390" alt="Sore (15:00-18:00 WIB): golden-hour hilltop" /><br /><sub><b>Sore</b> · 15:00–18:00 WIB</sub></td>');
-  lines.push('<td width="50%" align="center"><img src="assets/variants/malam/hero.svg" width="390" alt="Malam (18:00-05:00 WIB): starry forest campfire" /><br /><sub><b>Malam</b> · 18:00–05:00 WIB</sub></td>');
+  lines.push('<td width="50%" align="center"><sub><b>Sore</b> · 15:00–18:00 WIB<br />Sunset hilltop and his cat</sub></td>');
+  lines.push('<td width="50%" align="center"><sub><b>Malam</b> · 18:00–05:00 WIB<br />Campfire under the stars</sub></td>');
   lines.push("</tr>");
   lines.push("</table>");
   lines.push("");
@@ -80,7 +82,7 @@ function buildReadme(cfg, stats) {
   lines.push("");
   lines.push("</div>");
   lines.push("");
-  lines.push('<img src="assets/current/divider-bridge.svg" width="830" alt="Journey Path: crossing a stone arch bridge" />');
+  lines.push('<img src="assets/current/journey.svg" width="830" height="442" alt="Seven animated Journey Path moments: the Little Prince and his cat cross a bridge, pause at a signpost, light a lantern, climb steps, read a map, rest, and chase a butterfly" />');
   lines.push("");
 
   // 2. Character Sheet
@@ -101,27 +103,26 @@ function buildReadme(cfg, stats) {
   lines.push("");
   lines.push(`<sub>${ident.display_name_note || ""}</sub>`);
   lines.push("");
-  lines.push('<img src="assets/current/divider-signpost.svg" width="830" alt="Journey Path: pausing at a crossroads signpost" />');
   lines.push("");
 
   // 3. Current Quests
   lines.push("<!-- ===== 3. CURRENT QUESTS ===== -->");
   lines.push("## Current Quests");
   lines.push("");
+  lines.push('<img src="assets/current/quests.svg" width="540" height="192" alt="Animated progress board for all current quests" />');
+  lines.push("");
   quests.forEach((q, i) => {
     const idx = i + 1;
     const titleMd = q.url ? `[${q.title}](${q.url})` : q.title;
-    lines.push(`<img src="assets/current/quest-${idx}.svg" width="540" alt="${q.title}: ${q.done} of ${q.total} milestones" />`);
-    lines.push("");
     lines.push(`- **${titleMd}** — *${q.status}* · **${q.done} of ${q.total} milestones**: ${q.summary}${q.note && q.note !== "placeholder" ? ` <sub>(${q.note})</sub>` : ""}`);
     lines.push("");
   });
-  lines.push('<img src="assets/current/divider-lantern.svg" width="830" alt="Journey Path: lighting a roadside lantern" />');
-  lines.push("");
 
   // 4. Hall of Deeds
   lines.push("<!-- ===== 4. HALL OF DEEDS ===== -->");
   lines.push("## Hall of Deeds");
+  lines.push("");
+  lines.push('<img src="assets/current/deeds.svg" width="816" height="166" alt="Animated banners for the featured projects" />');
   lines.push("");
   lines.push("<table>");
   for (let i = 0; i < projects.length; i += 2) {
@@ -134,7 +135,6 @@ function buildReadme(cfg, stats) {
       if (p.links?.live) links.push(`<a href="${p.links.live}">Live</a>`);
       const linkLine = links.length ? links.join(" · ") : "<code>TODO(me): add Repo / Case study / Live links</code>";
       lines.push('<td width="50%" valign="top">');
-      lines.push(`<img src="assets/current/deed-${idx}.svg" width="400" alt="${p.title}: ${p.description}" />`);
       lines.push(`<p><b>${p.title}</b> — <code>${p.category}</code> · ${(p.stack || []).join(" · ")}<br />${p.description}<br />${linkLine}</p>`);
       lines.push("</td>");
     }
@@ -155,12 +155,12 @@ function buildReadme(cfg, stats) {
   lines.push("");
   lines.push("</details>");
   lines.push("");
-  lines.push('<img src="assets/current/divider-steps.svg" width="830" alt="Journey Path: climbing mossy stone steps" />');
-  lines.push("");
 
   // 5. The Armory
   lines.push("<!-- ===== 5. THE ARMORY ===== -->");
   lines.push("## The Armory");
+  lines.push("");
+  lines.push('<img src="assets/current/armory.svg" width="816" height="264" alt="Animated five-slot medieval armory: shield, blade, banner, vault, and satchel" />');
   lines.push("");
   lines.push("<table>");
   const slots = armory.slots || [];
@@ -169,7 +169,6 @@ function buildReadme(cfg, stats) {
     for (const [offset, sl] of slots.slice(i, i + 2).entries()) {
       const idx = i + offset + 1;
       lines.push('<td width="50%" valign="top">');
-      lines.push(`<img src="assets/current/armory-${idx}.svg" width="400" alt="${sl.slot}: ${(sl.items || []).join(", ")}" />`);
       lines.push(`<p><b>${sl.slot}</b><br />${(sl.items || []).map((it) => `<code>${it}</code>`).join(" ")}</p>`);
       lines.push("</td>");
     }
@@ -179,8 +178,6 @@ function buildReadme(cfg, stats) {
   lines.push("</table>");
   lines.push("");
   lines.push(`**Also:** ${armory.also}`);
-  lines.push("");
-  lines.push('<img src="assets/current/divider-map.svg" width="830" alt="Journey Path: reading a parchment map" />');
   lines.push("");
 
   // 6. Scrolls of Learning
@@ -195,24 +192,16 @@ function buildReadme(cfg, stats) {
     lines.push(`| ${escCell(ed.years)} | **${escCell(ed.institution)}** | ${escCell(ed.program)} | ${escCell(ed.focus)} |`);
   }
   lines.push("");
-  lines.push('<img src="assets/current/divider-canteen.svg" width="830" alt="Journey Path: resting and drinking from a canteen" />');
-  lines.push("");
 
   // 7. Medals
   lines.push("<!-- ===== 7. MEDALS ===== -->");
   lines.push("## Medals");
   lines.push("");
-  lines.push('<div align="center">');
-  lines.push(medals.map((m) => `<img src="assets/current/medal-${m.id}.svg" width="128" height="124" alt="${m.name} (${m.earned ? "earned" : "locked"}): ${m.criteria}" />`).join(" "));
-  lines.push("</div>");
-  lines.push("");
-  lines.push("| Medal | Criteria | Status |");
-  lines.push("| --- | --- | --- |");
+  lines.push("| Achievement | Medieval title | Criteria | Status |");
+  lines.push("| --- | --- | --- | --- |");
   for (const m of medals) {
-    lines.push(`| **${m.name}** | ${m.criteria} | ${m.earned ? "Earned" : "`TODO(me): not publicly visible yet`"} |`);
+    lines.push(`| <img src="assets/current/medal-${m.id}.svg" width="48" height="48" alt="${m.name} medal icon" /> **${m.name}** | ${medievalMedalTitle(m)} | ${m.criteria} | ${m.earned ? "Earned" : "Locked - `TODO(me): not publicly visible yet`"} |`);
   }
-  lines.push("");
-  lines.push('<img src="assets/current/divider-butterfly.svg" width="830" alt="Journey Path: orange tabby cat chasing a fluttering butterfly" />');
   lines.push("");
 
   // 8 & 10. The Chronicle
@@ -220,14 +209,7 @@ function buildReadme(cfg, stats) {
   lines.push("## The Chronicle");
   lines.push("");
   lines.push('<div align="center">');
-  lines.push(
-    '<img src="assets/current/stats-overview.svg" width="475" alt="Animated stats ledger with growing bars and self-drawing 16-week sparkline" /> ' +
-    '<img src="assets/current/stats-languages.svg" width="335" alt="Animated stacked language share bar" />'
-  );
-  lines.push("");
-  lines.push('<img src="assets/current/contribution-journey.svg" width="830" alt="Animated 52-week contribution journey calendar where the knight and cat walk along weeks lighting active tiles with embers" />');
-  lines.push("");
-  lines.push('<img src="assets/current/stats-activity.svg" width="830" alt="Recent campaigns with waving marching flags" />');
+  lines.push('<img src="assets/current/chronicle.svg" width="840" height="886" alt="Animated GitHub stats, 52-week contribution calendar, recent campaigns, tavern, and the Little Prince resting beside a small fire and rose under glass" />');
   lines.push("</div>");
   lines.push("");
   const langTxt = (stats.languages || []).map((l) => `${l.name} (${Number(l.percent).toFixed(1)}%)`).join(", ") || "None yet";
@@ -271,15 +253,11 @@ function buildReadme(cfg, stats) {
   lines.push("<!-- ===== 11. THE TAVERN ===== -->");
   lines.push("## The Tavern");
   lines.push("");
-  lines.push('<img src="assets/current/tavern.svg" width="830" alt="Animated tavern interior with hearth fire, steaming mug, swinging sign, sleeping orange tabby cat, and resting knight" />');
-  lines.push("");
   lines.push(tavern.hobbies);
   lines.push("");
   lines.push(`> "${tavern.quote}"${tavern.quote_author ? ` — *${tavern.quote_author}*` : ""}`);
   lines.push("");
   lines.push('<div align="center">');
-  lines.push(`<img src="assets/current/footer.svg" width="830" alt="${tavern.closing_line}" />`);
-  lines.push("");
   lines.push(`<sub>${tavern.closing_line}</sub>`);
   lines.push("</div>");
   lines.push("");

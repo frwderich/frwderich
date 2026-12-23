@@ -1,14 +1,14 @@
 // SIANG (10:00-15:00 WIB): Pixel-art quiet river bank (28s seamless loop).
 // Logical pixel grid: 280x96 -> rendered crisp 3x at 840x288.
 // Fixes applied:
-//  - Pebble spawns accurately from knight's forward hand release position (104, 62) -> water (154, 69)
+//  - Pebble spawns accurately from prince's forward hand release position (104, 62) -> water (154, 69)
 //  - Fallen autumn leaf stays strictly on water (starts right of shore reeds at x=144)
-//  - Concentric pixel ripples & blade polish cloth strokes synced cleanly
+//  - Concentric pixel ripples follow the single pebble toss cleanly
 
 import { PALETTES } from "../core/palettes.js";
 import { svgDoc, pixelClipDef, smilTransform, smilAnim, easeSplines } from "../core/svg.js";
-import { pxRect, pxSkyDither, pxEllipse, pxEllipseRing, pxHill, pxCloud, pxPine, pxGrass, pxMote, pxLightShafts, pxFrame } from "../core/pixel.js";
-import { renderKnightSit, drawKiteShield, drawSword } from "../rig/knight.js";
+import { pxRect, pxSkyDither, pxEllipse, pxEllipseRing, pxHill, pxCloud, pxPine, pxGrass, pxMote, pxPrinceStar, pxLightShafts, pxFrame } from "../core/pixel.js";
+import { renderPrinceSit, drawBuckler } from "../rig/prince.js";
 import { renderCatSit } from "../rig/cat.js";
 
 const VW = 280;
@@ -27,53 +27,32 @@ export function buildSiang() {
   });
   const defs = pixelClipDef("clip-siang", VW, VH, 2) + sky.defs + waterDither.defs;
 
-  // Knight arm action: rest (0-4s) | toss pebble (4-7.5s) | polish sword (9.5-16s) | rest (16-28s)
-  // Shoulder pivot at (3, -12) in knight local space (knight sits at 96, 76)
+  // Prince tosses one pebble into the river, then rests beside the cat.
+  // Shoulder pivot at (3, -12) in prince local space (prince sits at 96, 76)
   const frontArm = `
     <g>
       ${smilTransform({
         type: "rotate",
-        values: "0 3 -12;34 3 -12;-36 3 -12;0 3 -12;-18 3 -12;-28 3 -12;-14 3 -12;-26 3 -12;0 3 -12;0 3 -12",
-        keyTimes: "0;0.17;0.22;0.30;0.38;0.44;0.50;0.55;0.61;1",
-        keySplines: easeSplines(9),
+        values: "0 3 -12;0 3 -12;-34 3 -12;-60 3 -12;-18 3 -12;0 3 -12;0 3 -12",
+        keyTimes: "0;0.13;0.17;0.20;0.23;0.27;1",
+        keySplines: easeSplines(6),
         dur: DUR,
       })}
-      ${pxRect(2, -12, 3, 6, p.helmMid)}
-      ${pxRect(3, -7, 2, 2, p.leather)}
+      ${pxRect(2, -12, 3, 6, p.helmDark)}
+      ${pxRect(3, -7, 2, 2, p.helmDark)}
       <g opacity="0">
-        ${smilAnim({ attr: "opacity", values: "0;0;1;1;0;0", keyTimes: "0;0.35;0.37;0.56;0.59;1", dur: DUR })}
-        ${pxRect(4, -7, 3, 2, "#dfd5be")}
+        ${smilAnim({ attr: "opacity", values: "0;0;1;1;0;0", keyTimes: "0;0.16;0.18;0.23;0.25;1", dur: DUR })}
+        ${pxRect(4, -7, 2, 2, p.waterHi)}
       </g>
     </g>
   `;
 
-  // Sword lifts slightly during polish beat (9.5-16s), otherwise rests horizontally across lap
-  const lapSword = `
-    <g>
-      ${smilTransform({
-        type: "translate",
-        values: "0 0;0 0;1 -4;1 -4;0 0;0 0",
-        keyTimes: "0;0.33;0.37;0.56;0.60;1",
-        keySplines: easeSplines(5),
-        dur: DUR,
-      })}
-      ${drawSword(p, { x: -1, y: -4, rot: -84, scale: 0.9, gleam: true })}
-    </g>
-  `;
-
-  // Knight head & torso sigh beat (22-28s)
+  // Prince head & torso sigh beat (22-28s)
   const headAnim = smilTransform({
     type: "rotate",
-    values: "0 0 0;6 0 0;-8 0 0;2 0 0;4 0 0;-2 0 0;10 0 0;0 0 0",
+    values: "0 0 -28;6 0 -28;-8 0 -28;2 0 -28;4 0 -28;-2 0 -28;10 0 -28;0 0 -28",
     keyTimes: "0;0.15;0.24;0.38;0.56;0.74;0.88;1",
     keySplines: easeSplines(7),
-    dur: DUR,
-  });
-  const torsoSigh = smilTransform({
-    type: "translate",
-    values: "0 0;0 0;0 1;0 -1;0 1;0 0",
-    keyTimes: "0;0.32;0.50;0.81;0.90;1",
-    calcMode: "discrete",
     dur: DUR,
   });
 
@@ -86,10 +65,10 @@ export function buildSiang() {
     dur: DUR,
   });
 
-  // Pebble spawns accurately at knight's forward hand release (104, 62) -> splashes at (154, 69)
-  const pebble = `<rect x="104" y="62" width="2" height="2" fill="#4f5963" opacity="0">
+  // Pebble appears at the forward hand near release, then arcs into the water.
+  const pebble = `<rect x="105" y="65" width="2" height="2" fill="#4f5963" opacity="0">
     ${smilAnim({ attr: "opacity", values: "0;0;1;1;0;0", keyTimes: "0;0.212;0.216;0.240;0.244;1", dur: DUR })}
-    <animateMotion path="M0,0 Q26,-22 50,7" keyTimes="0;0.214;0.242;1" keyPoints="0;0;1;1" calcMode="linear" dur="${DUR}" repeatCount="indefinite"/>
+    <animateMotion path="M0,0 Q24,-24 49,4" keyTimes="0;0.214;0.242;1" keyPoints="0;0;1;1" calcMode="linear" dur="${DUR}" repeatCount="indefinite"/>
   </rect>`;
 
   // Expanding concentric pixel ellipse ripples anchored at splash point (154, 69)
@@ -158,6 +137,7 @@ export function buildSiang() {
   <g clip-path="url(#clip-siang)">
     <!-- Sky & sunlit pixel shafts -->
     ${sky.body}
+    ${pxPrinceStar(222, 10, { color: p.textPrimary, dur: "9.2s", begin: "0.8s" })}
     ${pxLightShafts(p.sunCore, { x0: 48, count: 3, h: VH, opacity: 0.08, slant: -14 })}
 
     <!-- Clouds -->
@@ -204,24 +184,22 @@ export function buildSiang() {
     ${pxEllipse(96, 82, 14, 2, p.shadow, { opacity: 0.48 })}
     ${pxEllipse(122, 81, 6, 1, p.shadow, { opacity: 0.42 })}
 
-    <!-- Leaning kite shield beside boulder -->
-    ${drawKiteShield(p, { x: 82, y: 72, rot: -10, scale: 1 })}
+    <!-- Child-scale round buckler beside the boulder -->
+    ${drawBuckler(p, { x: 82, y: 72, rot: -10, scale: 1 })}
 
-    <!-- Seated knight with pebble toss, blade polish & calm sigh -->
-    ${renderKnightSit(p, {
+    <!-- Seated prince tosses a pebble while the cat watches the water -->
+    ${renderPrinceSit(p, {
       x: 96,
       y: 76,
       rimSide: "left",
       headAnim,
-      torsoAnim: torsoSigh,
       frontArmContent: frontArm,
-      legsLapSword: lapSword,
     })}
 
-    <!-- Tossed pebble (spawns from knight hand!) -->
+    <!-- Tossed pebble (spawns from prince hand!) -->
     ${pebble}
 
-    <!-- Orange tabby cat sitting right beside knight -->
+    <!-- Orange tabby cat sitting right beside prince -->
     ${renderCatSit(p, { x: 122, y: 81, headAnim: catHeadAnim })}
 
     <!-- Fluttering blue dragonfly -->
@@ -244,7 +222,7 @@ export function buildSiang() {
     h: H,
     vw: VW,
     vh: VH,
-    title: "Siang (10:00-15:00 WIB): Pixel-art quiet riverbank — knight sits on a boulder tossing a pebble into the water, polishing his blade, and sighing calmly beside his orange tabby cat.",
+    title: "Siang (10:00-15:00 WIB): Little Prince sits on a riverbank rock and tosses one pebble into the water as his orange tabby cat watches.",
     defs,
     body,
   });

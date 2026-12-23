@@ -436,3 +436,30 @@ export function pxStars(count = 36, { w = 280, maxH = 54, color = "#e8edf7" } = 
   }
   return out;
 }
+
+/** A quiet, slightly brighter fixed star that marks the Prince's north. */
+export function pxPrinceStar(x, y, { color = "#dce6f5", dur = "9s", begin = "0s" } = {}) {
+  return `<g fill="${color}">
+    ${smilAnim({ attr: "opacity", values: "0.36;0.62;0.36", keyTimes: "0;0.5;1", dur, begin })}
+    <rect x="${Math.round(x)}" y="${Math.round(y)}" width="1" height="3"/>
+    <rect x="${Math.round(x - 1)}" y="${Math.round(y + 1)}" width="3" height="1"/>
+  </g>`;
+}
+
+/** Tiny cool-toned rose under a glass dome with a faint phase-colored glow. */
+export function pxRoseDome(p, x, y) {
+  return `<g transform="translate(${Math.round(x)} ${Math.round(y)})">
+    ${pxEllipse(0, 0, 9, 3, p.accentSoft, { opacity: 0.12 })}
+    ${pxRect(-5, -11, 10, 1, p.helmLight, 'opacity="0.72"')}
+    ${pxRect(-4, -12, 8, 1, p.helmLight, 'opacity="0.5"')}
+    ${pxRect(-6, -10, 1, 6, p.helmLight, 'opacity="0.6"')}
+    ${pxRect(5, -10, 1, 6, p.helmLight, 'opacity="0.6"')}
+    ${pxRect(-5, -4, 10, 1, p.helmLight, 'opacity="0.72"')}
+    ${pxRect(-1, -7, 2, 3, p.tree)}
+    ${pxRect(-3, -9, 2, 2, p.accentSoft)}
+    ${pxRect(-1, -10, 2, 2, p.helmLight)}
+    ${pxRect(1, -9, 2, 2, p.accentSoft)}
+    ${pxRect(-1, -8, 2, 2, p.accentSoft)}
+    ${pxRect(-4, -3, 8, 1, p.leatherDark)}
+  </g>`;
+}

@@ -3,7 +3,7 @@
 //  - Zero <script>
 //  - Zero <foreignObject>
 //  - Zero external http(s) / @import / external href or url() refs
-//  - Zero crispEdges (no pixel art remnants)
+//  - Every SVG uses crispEdges for pixel-art rendering
 //  - Size budgets: hero/day-cycle < 700 KB, every other SVG < 350 KB, active page total < 3 MB
 
 import fs from "node:fs";
@@ -48,7 +48,7 @@ for (const file of svgs) {
 
   if (/<script\b/i.test(raw)) errors.push(`${rel}: contains <script>`);
   if (/<foreignObject\b/i.test(raw)) errors.push(`${rel}: contains <foreignObject>`);
-  if (/crispEdges/i.test(raw)) errors.push(`${rel}: contains crispEdges`);
+  if (!/<svg\b[^>]*shape-rendering="crispEdges"/i.test(raw)) errors.push(`${rel}: missing crispEdges rendering`);
   if (/@import\b/i.test(raw)) errors.push(`${rel}: contains @import`);
   if (/<text\b/i.test(raw)) errors.push(`${rel}: contains <text> (text must be outlined vector paths)`);
   if (/href\s*=\s*["']\s*https?:/i.test(raw)) errors.push(`${rel}: contains external http(s) href`);

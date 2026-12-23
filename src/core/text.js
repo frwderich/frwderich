@@ -243,17 +243,22 @@ export function pixelText(
   }
 
   if (runs.length === 0) return "";
-  const shadowRects = shadow
-    ? runs
-        .map(([rx, ry, rw, rh]) => `<rect x="${rx + scale}" y="${ry + scale}" width="${rw}" height="${rh}" fill="${shadow}"/>`)
-        .join("")
-    : "";
-  const mainRects = runs
-    .map(([rx, ry, rw, rh]) => `<rect x="${rx}" y="${ry}" width="${rw}" height="${rh}" fill="${fill}"/>`)
-    .join("");
+  const fmt = (n) => String(Math.round(n * 10) / 10);
+  const pathForRuns = (dx = 0, dy = 0) =>
+    runs
+      .map(([rx, ry, rw, rh]) => {
+        const px = fmt(rx + dx);
+        const py = fmt(ry + dy);
+        const pw = fmt(rw);
+        const ph = fmt(rh);
+        return `M${px} ${py}h${pw}v${ph}h-${pw}z`;
+      })
+      .join("");
+  const shadowPath = shadow ? `<path d="${pathForRuns(scale, scale)}" fill="${shadow}"/>` : "";
+  const mainPath = `<path d="${pathForRuns()}" fill="${fill}"/>`;
 
   const attrs = opacity !== null ? ` opacity="${opacity}"` : "";
-  return `<g${attrs}>${shadowRects}${mainRects}</g>`;
+  return `<g${attrs}>${shadowPath}${mainPath}</g>`;
 }
 
 /** Word-wrap bitmap pixel text to fit maxWidth in logical pixels. */

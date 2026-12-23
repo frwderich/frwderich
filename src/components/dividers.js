@@ -8,7 +8,7 @@
 //  7. butterfly : Orange tabby cat playfully chasing a fluttering butterfly
 
 import { svgDoc, roundedClipDef, frameBorder, linearGrad, radialGrad, smilTransform, smilAnim, easeSplines } from "../core/svg.js";
-import { renderKnightWalk, renderKnightStand, renderKnightSit } from "../rig/knight.js";
+import { renderPrinceWalk, renderPrinceStand, renderPrinceSit } from "../rig/prince.js";
 import { renderCatTrot, renderCatSit } from "../rig/cat.js";
 import { drawMote } from "../scenes/env.js";
 
@@ -56,7 +56,7 @@ export function buildDividers(p) {
     <path d="M312,48 Q420,22 528,48" fill="none" stroke="${p.rim}" stroke-width="1.2" opacity="0.45"/>
     <g>
       <animateMotion path="M160,50 Q420,26 680,50" dur="14s" repeatCount="indefinite"/>
-      ${renderKnightWalk(p, { x: 0, y: 0, scale: 0.44, cycleDur: "1.3s" })}
+      ${renderPrinceWalk(p, { x: 0, y: 0, scale: 0.44, cycleDur: "1.3s" })}
     </g>
     <g>
       <animateMotion path="M126,50 Q420,26 646,50" dur="14s" repeatCount="indefinite"/>
@@ -76,7 +76,7 @@ export function buildDividers(p) {
       <path d="M-1,-32 L26,-32 L32,-27 L26,-22 L-1,-22 Z" fill="${p.leather}"/>
       <path d="M1,-20 L-22,-20 L-28,-15 L-22,-10 L1,-10 Z" fill="${p.leatherDark}"/>
     </g>
-    ${renderKnightStand(p, { x: 422, y: 50, scale: 0.46, rimSide: "right", headTilt: -3, plantedSword: true })}
+    ${renderPrinceStand(p, { x: 422, y: 50, scale: 0.46, rimSide: "right", headTilt: -3 })}
     ${renderCatSit(p, { x: 392, y: 50, scale: 0.5, tailDur: "3.2s" })}
     ${drawMote({ cx: 486, cy: 26, r: 1.4, color: p.particle, dx: 12, dy: -12, dur: "6s" })}
     `
@@ -104,13 +104,11 @@ export function buildDividers(p) {
         <animate attributeName="opacity" values="0.18;0.18;1;0.86;1;0.18" keyTimes="0;0.24;0.34;0.62;0.82;1" dur="9s" repeatCount="indefinite"/>
       </circle>
     </g>
-    ${renderKnightStand(p, {
+    ${renderPrinceStand(p, {
       x: 422,
       y: 50,
       scale: 0.46,
       rimSide: "right",
-      plantedSword: false,
-      raisedArm: true,
       armAnim: smilTransform({ type: "rotate", values: "0 3 -12;-48 3 -12;-48 3 -12;0 3 -12;0 3 -12", keyTimes: "0;0.24;0.42;0.58;1", dur: "9s" }),
     })}
     ${renderCatSit(p, { x: 392, y: 50, scale: 0.48 })}
@@ -134,7 +132,7 @@ export function buildDividers(p) {
     </g>
     <g>
       <animateMotion path="M260,50 L330,46 L366,40 L402,34 L438,28 L482,36 L516,44 L590,50" dur="12s" repeatCount="indefinite"/>
-      ${renderKnightWalk(p, { x: 0, y: 0, scale: 0.42, cycleDur: "1.15s" })}
+      ${renderPrinceWalk(p, { x: 0, y: 0, scale: 0.42, cycleDur: "1.15s" })}
     </g>
     <g>
       <animateMotion path="M228,50 L330,46 L366,40 L402,34 L438,28 L482,36 L516,44 L558,50" dur="12s" repeatCount="indefinite"/>
@@ -149,7 +147,7 @@ export function buildDividers(p) {
     "map",
     "Journey Path: Reading a parchment map",
     `
-    ${renderKnightStand(p, { x: 408, y: 50, scale: 0.48, rimSide: "right", headTilt: 14, plantedSword: true })}
+    ${renderPrinceStand(p, { x: 408, y: 50, scale: 0.48, rimSide: "right", headTilt: 14 })}
     <!-- Unrolling glowing map held in front -->
     <g transform="translate(426 26)">
       <rect x="0" y="0" width="14" height="14" rx="1.5" fill="#e6d6b5" stroke="${p.leatherDark}" stroke-width="0.9">
@@ -170,12 +168,12 @@ export function buildDividers(p) {
     "Journey Path: Resting and drinking from a canteen",
     `
     <ellipse cx="418" cy="48" rx="18" ry="8" fill="${p.midRidge}"/>
-    ${renderKnightSit(p, {
+    ${renderPrinceSit(p, {
       x: 416,
       y: 44,
       scale: 0.48,
       rimSide: "right",
-      headAnim: smilTransform({ type: "rotate", values: "0 0 0;-18 0 0;-18 0 0;0 0 0;0 0 0", keyTimes: "0;0.32;0.56;0.76;1", keySplines: easeSplines(4), dur: "7.5s" }),
+      headAnim: smilTransform({ type: "rotate", values: "0 0 -28;-18 0 -28;-18 0 -28;0 0 -28;0 0 -28", keyTimes: "0;0.32;0.56;0.76;1", keySplines: easeSplines(4), dur: "7.5s" }),
       frontArmContent: `<g>
         <animateTransform attributeName="transform" type="rotate" values="0 6 -38;-56 6 -38;-56 6 -38;0 6 -38;0 6 -38" keyTimes="0;0.30;0.56;0.78;1" keySplines="${easeSplines(4)}" calcMode="spline" dur="7.5s" repeatCount="indefinite"/>
         <path d="M5,-39 L15,-22 L10,-19 L2,-34 Z" fill="${p.helmMid}" stroke="${p.helmDark}" stroke-width="0.8"/>
@@ -205,7 +203,7 @@ export function buildDividers(p) {
       <animateTransform attributeName="transform" type="translate" values="300 50;560 50;300 50" keyTimes="0;0.5;1" keySplines="${easeSplines(2)}" calcMode="spline" dur="10s" repeatCount="indefinite"/>
       ${renderCatTrot(p, { x: 0, y: 0, scale: 0.56, cycleDur: "0.58s" })}
     </g>
-    ${renderKnightStand(p, { x: 196, y: 50, scale: 0.46, rimSide: "right", plantedSword: true })}
+    ${renderPrinceStand(p, { x: 196, y: 50, scale: 0.46, rimSide: "right" })}
     `
   );
 

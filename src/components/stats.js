@@ -3,7 +3,7 @@
 
 import { svgDoc, roundedClipDef, frameBorder, linearGrad, smilTransform, easeSplines } from "../core/svg.js";
 import { outlineText } from "../core/text.js";
-import { renderKnightWalk } from "../rig/knight.js";
+import { renderPrinceWalk } from "../rig/prince.js";
 import { renderCatTrot } from "../rig/cat.js";
 
 /** Animated Stats Ledger with growing bars & self-drawing weekly sparkline */
@@ -174,7 +174,7 @@ export function buildStatsActivity(p, stats) {
  * Contribution Journey Calendar (replaces snake!):
  * Uses real GraphQL calendar weeks (`stats.calendar_weeks`) when available,
  * with fallback built cleanly from active snapshot date.
- * Tiny knight & orange tabby cat walk along the weeks; each tile lights up
+ * Tiny prince & orange tabby cat walk along the weeks; each tile lights up
  * with a warm ember glow right after they pass!
  */
 export function buildContributionJourney(p, stats) {
@@ -247,7 +247,7 @@ export function buildContributionJourney(p, stats) {
     }
   }
 
-  const knightTravel = smilTransform({
+  const princeTravel = smilTransform({
     type: "translate",
     values: `${gridX} ${gridY - 4};${gridX + gridW - 14} ${gridY - 4};${gridX + gridW - 14} ${gridY - 4};${gridX} ${gridY - 4}`,
     keyTimes: "0;0.86;0.95;1",
@@ -272,8 +272,8 @@ export function buildContributionJourney(p, stats) {
     </rect>
     ${tiles}
     <g>
-      ${knightTravel}
-      ${renderKnightWalk(p, { x: 0, y: 0, scale: 0.34, cycleDur: "1.1s" })}
+      ${princeTravel}
+      ${renderPrinceWalk(p, { x: 0, y: 0, scale: 0.34, cycleDur: "1.1s" })}
     </g>
     <g>
       ${catTravel}
@@ -285,7 +285,7 @@ export function buildContributionJourney(p, stats) {
   return svgDoc({
     w: W,
     h: H,
-    title: "Contribution journey calendar where the knight and cat walk along 52 weeks lighting active days with an ember glow",
+    title: "Contribution journey calendar where the prince and cat walk along 52 weeks lighting active days with an ember glow",
     defs,
     body,
   });

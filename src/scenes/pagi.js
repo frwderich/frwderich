@@ -1,15 +1,15 @@
-// PAGI (05:00-10:00 WIB): Pixel-art misty sunrise meadow (28s seamless loop).
+// PAGI (05:00-10:00 WIB): Pixel-art golden wheat-tinted meadow (28s seamless loop).
 // Logical pixel grid: 280x96 -> rendered crisp 3x at 840x288.
 // Storyboard:
-//  0.0 -  9.5s : Parallax meadow scrolls left; knight walks, cat trots (lags & catches up with shadow!).
+//  0.0 -  9.5s : Parallax meadow scrolls left; prince walks, cat trots (lags & catches up with shadow!).
 //  9.5 - 17.5s : World eases to a stop; discrete clean switch to standing pose (zero ghosting!).
-//                Knight gazes at sunrise & exhales breath mist twice; cat sits looking up.
-// 17.5 - 28.0s : Knight resumes walking, cat trots after back to exact t=0 seam.
+//                The Little Prince watches sunrise as the cat sits beside him.
+// 17.5 - 28.0s : Prince resumes walking, cat trots after back to exact t=0 seam.
 
 import { PALETTES } from "../core/palettes.js";
 import { svgDoc, pixelClipDef, smilTransform, smilAnim, easeSplines, windowVis } from "../core/svg.js";
-import { pxRect, pxSkyDither, pxCircle, pxEllipse, pxHill, pxCloud, pxPine, pxGrass, pxBird, pxMote, pxLightShafts, pxFrame } from "../core/pixel.js";
-import { renderKnightWalk, renderKnightStand } from "../rig/knight.js";
+import { pxRect, pxSkyDither, pxCircle, pxEllipse, pxHill, pxCloud, pxPine, pxGrass, pxBird, pxMote, pxPrinceStar, pxLightShafts, pxFrame } from "../core/pixel.js";
+import { renderPrinceWalk, renderPrinceStand } from "../rig/prince.js";
 import { renderCatTrot, renderCatSit } from "../rig/cat.js";
 
 const VW = 280;
@@ -62,21 +62,6 @@ export function buildPagi() {
     dur: DUR,
   });
 
-  // Breath mist during stand window (0.34 - 0.63)
-  const breathMist =
-    smilAnim({
-      attr: "opacity",
-      values: "0;0;0.85;0.2;0;0.8;0;0",
-      keyTimes: "0;0.39;0.43;0.47;0.50;0.54;0.59;1",
-      dur: DUR,
-    }) +
-    smilTransform({
-      type: "translate",
-      values: "0 0;0 0;3 -3;6 -6;0 0;3 -3;7 -6;0 0",
-      keyTimes: "0;0.39;0.43;0.48;0.50;0.54;0.59;1",
-      dur: DUR,
-    });
-
   const catLookUp = smilTransform({
     type: "rotate",
     values: "0 0 0;-18 0 0;-14 0 0;0 0 0;0 0 0",
@@ -128,19 +113,17 @@ export function buildPagi() {
       ${renderCatTrot(p, { x: 96, y: 81, cycleDur: "0.62s" })}
     </g>
     ${pxEllipse(121, 81, 9, 1, p.shadow, { opacity: 0.48 })}
-    ${renderKnightWalk(p, { x: 121, y: 81, cycleDur: "1.18s", rimSide: "right" })}
+    ${renderPrinceWalk(p, { x: 121, y: 81, cycleDur: "1.18s", rimSide: "right" })}
   `;
 
   const standLayer = `
     ${pxEllipse(99, 81, 6, 1, p.shadow, { opacity: 0.45 })}
     ${pxEllipse(121, 81, 9, 1, p.shadow, { opacity: 0.48 })}
     ${renderCatSit(p, { x: 99, y: 81, headAnim: catLookUp })}
-    ${renderKnightStand(p, {
+    ${renderPrinceStand(p, {
       x: 121,
       y: 81,
       rimSide: "right",
-      breathMist,
-      plantedSword: true,
     })}
   `;
 
@@ -148,6 +131,7 @@ export function buildPagi() {
   <g clip-path="url(#clip-pagi)">
     <!-- Sky & Sunrise -->
     ${sky.body}
+    ${pxPrinceStar(40, 12, { color: p.textPrimary, dur: "8.8s" })}
     ${pxCircle(224, 56, 36, p.sunGlow, { opacity: 0.22 })}
     ${pxCircle(224, 56, 22, p.sunGlow, { opacity: 0.36 })}
     <g>
@@ -223,7 +207,7 @@ export function buildPagi() {
     h: H,
     vw: VW,
     vh: VH,
-    title: "Pagi (05:00-10:00 WIB): Pixel-art misty sunrise meadow — knight walks with orange tabby cat, pauses to watch the dawn and exhale mist, then resumes walking.",
+    title: "Pagi (05:00-10:00 WIB): Little Prince walks through a golden wheat meadow with his orange tabby cat, pauses to watch sunrise, then resumes walking.",
     defs,
     body,
   });

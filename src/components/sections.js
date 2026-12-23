@@ -1,16 +1,17 @@
 // Animated Section Components (all generated in all 4 phase palettes):
-//  - quest-*.svg       : Eased quest scroll bars, tiny traveling knight marker, raising flags
+//  - quest-*.svg       : Eased quest scroll bars, tiny traveling prince marker, raising flags
 //  - deed-*.svg        : Project banner cards with cloth wave ribbon, shimmering borders, shield tags
 //  - armory-slot-*.svg : Equipment slots with anvil sparks, gear float, metallic gleam
 //  - education.svg     : Candle flicker + animated quill writing timeline spine
 //  - medal-*.svg       : Unlocked medals shine-sweep; locked medals hang gently swaying on chains
-//  - tavern.svg        : Hearth fire, steaming mug, swinging sign, sleeping breathing cat, resting knight
+//  - tavern.svg        : Hearth fire, steaming mug, swinging sign, sleeping breathing cat, resting prince
 
 import { svgDoc, roundedClipDef, frameBorder, linearGrad, radialGrad, smilTransform, easeSplines } from "../core/svg.js";
 import { outlineText, wrapText } from "../core/text.js";
-import { renderKnightStand, renderKnightSit, drawKiteShield, drawSword } from "../rig/knight.js";
+import { renderPrinceStand, renderPrinceSit, drawBuckler, drawPrinceBlade } from "../rig/prince.js";
 import { renderCatCurl } from "../rig/cat.js";
 import { drawMote } from "../scenes/env.js";
+import { medievalMedalTitle, medalGlyphName } from "../core/medals.js";
 
 /** Animated Quest Scroll Progress Bar */
 export function buildQuestBar(p, q, idx) {
@@ -45,13 +46,13 @@ export function buildQuestBar(p, q, idx) {
     </g>`;
   }
 
-  // Tiny animated traveling knight silhouette marker sliding to current milestone
+  // Tiny animated traveling prince silhouette marker sliding to current milestone
   const marker = `<g transform="translate(${bx} ${by + 2})">
     <g>
       <animateTransform attributeName="transform" type="translate"
         values="0 0;${fillW} 0;${fillW} 0;0 0"
         keyTimes="0;0.34;0.88;1" keySplines="${easeSplines(3)}" calcMode="spline" dur="9s" repeatCount="indefinite"/>
-      ${renderKnightStand(p, { x: 0, y: 0, scale: 0.28, rimSide: "right", plantedSword: false, showShield: false })}
+      ${renderPrinceStand(p, { x: 0, y: 0, scale: 0.28, rimSide: "right" })}
     </g>
   </g>`;
 
@@ -121,7 +122,7 @@ export function buildDeedCard(p, proj, idx) {
     ${outlineText(String(proj.category || "DEED").toUpperCase(), W - 62, 27, { font: "display", size: 9.5, fill: p.textPrimary, align: "center", letterSpacing: 1 })}
     <!-- Small gleaming emblem -->
     <g transform="translate(30 28) scale(0.55)">
-      ${drawKiteShield(p, { x: 0, y: 0, rimOpacity: 0.7 })}
+      ${drawBuckler(p, { x: 0, y: 0 })}
     </g>
     ${outlineText(proj.title.length > 25 ? proj.title.slice(0, 24) + "…" : proj.title, 48, 33, { font: "display", size: proj.title.length > 20 ? 12.5 : 15, fill: p.textPrimary, letterSpacing: 0.3 })}
     <line x1="22" y1="48" x2="${W - 22}" y2="48" stroke="${p.accent}" stroke-width="0.9" opacity="0.4"/>
@@ -151,12 +152,12 @@ export function buildArmorySlot(p, slot, idx) {
   if (idx === 0) {
     // Shield with metallic glint
     emblem = `<g transform="translate(36 44) scale(0.95)">
-      ${drawKiteShield(p, { x: 0, y: 0, anim: smilTransform({ type: "translate", values: "0 0;0 -2.4;0 0", dur: "4.6s" }) })}
+      ${drawBuckler(p, { x: 0, y: 0, anim: smilTransform({ type: "translate", values: "0 0;0 -2;0 0", dur: "4.6s" }) })}
     </g>`;
   } else if (idx === 1) {
     // Gleaming sword + anvil spark puff
     emblem = `<g transform="translate(36 30) scale(0.88)">
-      ${drawSword(p, { x: 0, y: 0, rot: 22, gleam: true })}
+      ${drawPrinceBlade(p, { x: 0, y: 0, rot: 22, gleam: true })}
       ${drawMote({ cx: 4, cy: 22, r: 1.8, color: p.ember, dx: 12, dy: -16, dur: "2.8s" })}
       ${drawMote({ cx: -2, cy: 24, r: 1.4, color: p.sunCore, dx: -10, dy: -14, dur: "3.2s", begin: "0.7s" })}
     </g>`;
@@ -246,63 +247,66 @@ export function buildEducation(p, eduList) {
   return svgDoc({ w: W, h: H, title: "Scrolls of Learning — Education timeline", defs, body });
 }
 
-/** Animated Medal Card (unlocked shines; locked gently sways on chain) */
-export function buildMedal(p, m, idx) {
-  const W = 132;
-  const H = 128;
-  const earned = Boolean(m.earned);
-  const cx = W / 2;
-
-  const defs = [
-    roundedClipDef(`clip-med-${m.id}`, W, H, 12),
-    linearGrad(`med-bg-${m.id}`, [{ o: "0%", c: p.panelBgAlt }, { o: "100%", c: p.panelBg }]),
-    linearGrad(`med-shine-${m.id}`, [
-      { o: "0%", c: "#fff", a: 0 },
-      { o: "50%", c: "#fff4d4", a: 0.45 },
-      { o: "100%", c: "#fff", a: 0 },
-    ], "0%", "0%", "100%", "0%"),
-  ].join("");
-
-  const sway = !earned
-    ? smilTransform({
-        type: "rotate",
-        values: `-3.5 ${cx} 8;3.5 ${cx} 8;-3.5 ${cx} 8`,
-        keyTimes: "0;0.5;1",
-        keySplines: easeSplines(2),
-        dur: `${4.6 + idx * 0.4}s`,
-      })
-    : "";
-
-  const rimCol = earned ? p.accent : p.panelBorder;
-  const faceCol = earned ? p.tabard : p.panelBg;
-  const label = m.name.length > 16 ? m.name.slice(0, 15) + "…" : m.name;
-
-  const body = `
-  <g clip-path="url(#clip-med-${m.id})">
-    <rect width="${W}" height="${H}" fill="url(#med-bg-${m.id})"/>
-    <!-- Swaying hanging medallion -->
-    <g>
-      ${sway}
-      <line x1="${cx}" y1="0" x2="${cx}" y2="26" stroke="${earned ? p.accent : p.textMuted}" stroke-width="2" stroke-dasharray="${earned ? "0" : "4 3"}"/>
-      <polygon points="${cx - 10},24 ${cx + 10},24 ${cx + 14},38 ${cx - 14},38" fill="${earned ? "#a64538" : p.barEmpty}"/>
-      <circle cx="${cx}" cy="56" r="24" fill="${faceCol}" stroke="${rimCol}" stroke-width="3"/>
-      <circle cx="${cx}" cy="56" r="18" fill="none" stroke="${earned ? p.rim : p.textMuted}" stroke-width="1" stroke-dasharray="3 2" opacity="0.7"/>
-      <!-- Center heraldic star -->
-      <path d="M${cx},44 L${cx + 4},52 L${cx + 12},53 L${cx + 6},59 L${cx + 7.5},67 L${cx},63 L${cx - 7.5},67 L${cx - 6},59 L${cx - 12},53 L${cx - 4},52 Z"
-        fill="${earned ? p.accent : p.textMuted}" opacity="${earned ? 0.96 : 0.42}"/>
-      ${earned ? `<rect x="${cx - 32}" y="30" width="22" height="52" fill="url(#med-shine-${m.id})" transform="skewX(-18)">
-        <animate attributeName="x" values="${cx - 40};${cx + 40};${cx + 40}" keyTimes="0;0.35;1" dur="4.8s" repeatCount="indefinite"/>
-      </rect>` : ""}
-    </g>
-    ${outlineText(label, cx, 99, { font: "display", size: m.name.length > 13 ? 8.8 : 9.8, fill: earned ? p.textPrimary : p.textSecondary, align: "center" })}
-    ${outlineText(earned ? "EARNED" : "LOCKED", cx, 115, { font: "bodyBold", size: 9.5, fill: earned ? p.accent : p.textMuted, align: "center", letterSpacing: 1 })}
-  </g>
-  ${frameBorder(W, H, rimCol, 12, 1.2, earned ? 0.78 : 0.45)}`;
-
-  return svgDoc({ w: W, h: H, title: `${m.name} (${earned ? "Earned" : "Locked"})`, defs, body });
+function medalGlyph(type, ink, fill, light) {
+  switch (type) {
+    case "serpent":
+      return `<rect x="20" y="25" width="18" height="4" fill="${fill}"/><rect x="24" y="29" width="14" height="4" fill="${ink}"/><rect x="29" y="33" width="11" height="4" fill="${fill}"/><polygon points="38,29 45,31 39,35" fill="${light}"/><rect x="19" y="23" width="3" height="3" fill="${light}"/>`;
+    case "jester":
+      return `<polygon points="20,37 24,20 31,28 35,18 39,28 45,21 43,38" fill="${fill}" stroke="${ink}" stroke-width="1.5"/><circle cx="24" cy="19" r="2" fill="${light}"/><circle cx="35" cy="17" r="2" fill="${light}"/><circle cx="45" cy="20" r="2" fill="${light}"/>`;
+    case "crossbow":
+      return `<rect x="30" y="22" width="4" height="19" fill="${ink}"/><rect x="22" y="28" width="20" height="3" fill="${fill}"/><polygon points="20,29 26,23 26,36" fill="${light}" stroke="${ink}" stroke-width="1.5"/><polygon points="44,29 38,23 38,36" fill="${light}" stroke="${ink}" stroke-width="1.5"/><rect x="24" y="33" width="16" height="2" fill="${ink}"/>`;
+    case "crossed-swords":
+      return `<polygon points="22,21 25,20 42,39 40,42" fill="${light}" stroke="${ink}" stroke-width="1"/><polygon points="42,21 39,20 22,39 24,42" fill="${light}" stroke="${ink}" stroke-width="1"/><rect x="21" y="39" width="8" height="3" fill="${fill}"/><rect x="35" y="39" width="8" height="3" fill="${fill}"/>`;
+    case "star-banner":
+      return `<polygon points="32,18 35,25 43,26 37,31 39,39 32,35 25,39 27,31 21,26 29,25" fill="${light}" stroke="${ink}" stroke-width="1.5"/><rect x="23" y="41" width="18" height="3" fill="${fill}"/><polygon points="23,44 29,44 26,49" fill="${fill}"/><polygon points="35,44 41,44 38,49" fill="${fill}"/>`;
+    case "astrolabe":
+      return `<circle cx="32" cy="30" r="11" fill="none" stroke="${fill}" stroke-width="2"/><circle cx="32" cy="30" r="5" fill="${light}" stroke="${ink}" stroke-width="1.5"/><ellipse cx="32" cy="30" rx="5" ry="12" fill="none" stroke="${ink}" stroke-width="1.5"/><line x1="19" y1="30" x2="45" y2="30" stroke="${ink}" stroke-width="1.5"/><rect x="30" y="17" width="4" height="3" fill="${fill}"/>`;
+    case "ice-chest":
+      return `<rect x="20" y="27" width="24" height="15" fill="${fill}" stroke="${ink}" stroke-width="2"/><rect x="21" y="22" width="22" height="7" fill="${light}" stroke="${ink}" stroke-width="2"/><rect x="29" y="30" width="6" height="7" fill="${ink}"/><polygon points="23,21 26,16 29,21 34,16 37,21 41,17 43,22" fill="${light}" stroke="${ink}" stroke-width="1"/>`;
+    case "purse":
+      return `<polygon points="22,25 42,25 45,41 40,45 24,45 19,41" fill="${fill}" stroke="${ink}" stroke-width="2"/><rect x="22" y="25" width="20" height="5" fill="${light}" stroke="${ink}" stroke-width="1.5"/><circle cx="32" cy="35" r="5" fill="${light}" stroke="${ink}" stroke-width="1.5"/><rect x="31" y="32" width="2" height="6" fill="${ink}"/>`;
+    case "open-tome":
+      return `<polygon points="19,22 30,25 30,42 19,39" fill="${light}" stroke="${ink}" stroke-width="2"/><polygon points="45,22 34,25 34,42 45,39" fill="${fill}" stroke="${ink}" stroke-width="2"/><line x1="32" y1="25" x2="32" y2="43" stroke="${ink}" stroke-width="2"/><rect x="21" y="29" width="7" height="1.5" fill="${ink}"/><rect x="36" y="29" width="7" height="1.5" fill="${ink}"/><rect x="36" y="34" width="6" height="1.5" fill="${ink}"/>`;
+    case "sleeve-ribbon":
+      return `<rect x="23" y="23" width="18" height="17" fill="${fill}" stroke="${ink}" stroke-width="2"/><rect x="27" y="26" width="10" height="11" fill="${light}"/><polygon points="32,27 34,31 39,31 35,34 37,38 32,35 27,38 29,34 25,31 30,31" fill="${fill}"/><polygon points="23,40 29,40 25,48" fill="${light}" stroke="${ink}" stroke-width="1"/><polygon points="35,40 41,40 39,48" fill="${light}" stroke="${ink}" stroke-width="1"/>`;
+    case "royal-seal":
+      return `<polygon points="22,25 26,17 32,23 38,17 42,25 42,29 22,29" fill="${light}" stroke="${ink}" stroke-width="1.5"/><circle cx="32" cy="36" r="10" fill="${fill}" stroke="${ink}" stroke-width="2"/><circle cx="32" cy="36" r="4" fill="${light}"/>`;
+    case "guild-scroll":
+      return `<rect x="23" y="22" width="18" height="22" fill="${light}" stroke="${ink}" stroke-width="2"/><circle cx="23" cy="24" r="3" fill="${fill}" stroke="${ink}" stroke-width="1"/><circle cx="41" cy="42" r="3" fill="${fill}" stroke="${ink}" stroke-width="1"/><rect x="27" y="28" width="10" height="2" fill="${ink}"/><rect x="27" y="33" width="10" height="2" fill="${ink}"/><rect x="27" y="38" width="7" height="2" fill="${ink}"/>`;
+    case "dragon-shield":
+      return `<polygon points="21,21 43,21 42,36 32,45 22,36" fill="${fill}" stroke="${ink}" stroke-width="2"/><polygon points="34,23 27,32 32,32 28,39 39,29 34,29" fill="${light}"/><rect x="23" y="25" width="4" height="2" fill="${light}"/>`;
+    default:
+      return `<circle cx="32" cy="30" r="10" fill="${fill}" stroke="${ink}" stroke-width="2"/><polygon points="32,21 35,27 42,28 37,33 38,40 32,36 26,40 27,33 22,28 29,27" fill="${light}"/><polygon points="24,42 30,42 27,49" fill="${fill}"/><polygon points="34,42 40,42 37,49" fill="${fill}"/>`;
+  }
 }
 
-/** Animated Tavern Interior Scene: hearth fire, steaming mug, swinging sign, sleeping cat, resting knight */
+/** 64px heraldic medal icon; earned state shines and locked state carries a chain. */
+export function buildMedal(p, m, idx) {
+  const W = 64;
+  const H = 64;
+  const earned = Boolean(m.earned);
+  const ink = earned ? p.helmDark : p.textMuted;
+  const fill = earned ? p.accent : p.panelBorder;
+  const light = earned ? p.helmLight : p.panelBgAlt;
+  const rim = earned ? p.accent : p.textMuted;
+  const title = medievalMedalTitle(m);
+  const glyph = medalGlyph(medalGlyphName(m), ink, fill, light);
+  const defs = `<clipPath id="medal-shine-${m.id}"><circle cx="32" cy="29" r="16"/></clipPath>`;
+  const shine = earned
+    ? `<g clip-path="url(#medal-shine-${m.id})" opacity="0.22"><rect x="-20" y="13" width="7" height="34" fill="${p.helmLight}" transform="skewX(-18)"><animate attributeName="x" values="-18;66;66" keyTimes="0;0.36;1" dur="9s" begin="${(idx * 1.3).toFixed(1)}s" repeatCount="indefinite"/></rect></g>`
+    : `<circle cx="46" cy="43" r="3.2" fill="none" stroke="${p.textMuted}" stroke-width="2"/><circle cx="51" cy="48" r="3.2" fill="none" stroke="${p.textMuted}" stroke-width="2"/><line x1="48" y1="45" x2="49" y2="46" stroke="${p.textMuted}" stroke-width="2"/>`;
+  const body = `
+    <polygon points="20,37 30,37 27,59 21,54" fill="${fill}" stroke="${ink}" stroke-width="1"/>
+    <polygon points="34,37 44,37 43,54 37,59" fill="${fill}" stroke="${ink}" stroke-width="1"/>
+    <circle cx="32" cy="29" r="19" fill="${p.panelBg}" stroke="${rim}" stroke-width="3"/>
+    <circle cx="32" cy="29" r="15" fill="${earned ? p.tabard : p.panelBgAlt}" stroke="${light}" stroke-width="1.5"/>
+    ${glyph}
+    ${shine}
+  `;
+  return svgDoc({ w: W, h: H, vw: W, vh: H, title: `${m.name}: ${title} (${earned ? "Earned" : "Locked"})`, body });
+}
+
+/** Animated Tavern Interior Scene: hearth fire, steaming mug, swinging sign, sleeping cat, resting prince */
 export function buildTavern(p, { quote = "", closing = "" } = {}) {
   const W = 840;
   const H = 220;
@@ -374,8 +378,8 @@ export function buildTavern(p, { quote = "", closing = "" } = {}) {
       </path>
     </g>
 
-    <!-- Resting knight silhouette beside table & curled sleeping orange tabby near hearth -->
-    ${renderKnightSit(p, { x: 256, y: 180, scale: 0.9, rimSide: "left", headTilt: 14 })}
+    <!-- Resting prince silhouette beside table & curled sleeping orange tabby near hearth -->
+    ${renderPrinceSit(p, { x: 256, y: 180, scale: 0.9, rimSide: "left", headTilt: 14 })}
     ${renderCatCurl(p, { x: 196, y: 184, scale: 1.05, facing: 1, breathDur: "4s" })}
 
     <!-- Gently swinging hanging tavern sign -->

@@ -2,12 +2,12 @@
 // pagi -> siang -> sore -> malam -> pagi for the collapsed <details> gallery.
 // Fixes applied:
 //  - Non-overlapping phase label pills (strict windowVis switching — zero double-exposure!)
-//  - Warm campfire light rim subtly appears on knight & cat at night
+//  - Warm campfire light rim subtly appears on prince & cat at night
 
 import { PALETTES } from "../core/palettes.js";
 import { svgDoc, pixelClipDef, smilTransform, smilAnim, easeSplines, windowVis, frameCycle } from "../core/svg.js";
-import { pxRect, pxSkyDither, pxCircle, pxEllipse, pxHill, pxPine, pxStars, pxBird, pxMote, pxFrame } from "../core/pixel.js";
-import { renderKnightStand } from "../rig/knight.js";
+import { pxRect, pxSkyDither, pxCircle, pxEllipse, pxHill, pxPine, pxStars, pxBird, pxMote, pxPrinceStar, pxFrame } from "../core/pixel.js";
+import { renderPrinceStand } from "../rig/prince.js";
 import { renderCatSit } from "../rig/cat.js";
 import { pixelText } from "../core/text.js";
 
@@ -79,6 +79,7 @@ export function buildDayCycle() {
       ${smilAnim({ attr: "opacity", values: opMalam, keyTimes: kt, dur: DUR })}
       ${pxStars(34, { w: VW, maxH: 48, color: "#dce6f5" })}
     </g>
+    ${pxPrinceStar(220, 11, { color: "#f1e6c8", dur: "9s" })}
 
     <!-- Sun & Moon arcs tucked cleanly behind hills -->
     <g transform="translate(186 38)">
@@ -123,8 +124,8 @@ export function buildDayCycle() {
       ${fire}
     </g>
 
-    <!-- Knight & orange tabby cat vigil across entire day -->
-    ${renderKnightStand(pagi, { x: 138, y: 74, rimSide: "right", plantedSword: true })}
+    <!-- Prince & orange tabby cat vigil across entire day -->
+    ${renderPrinceStand(pagi, { x: 138, y: 74, rimSide: "right" })}
     ${renderCatSit(pagi, { x: 122, y: 75 })}
 
     ${pxMote({ x: 92, y: 54, color: "#ffe7b5", dx: 8, dy: -7, dur: "11s" })}
