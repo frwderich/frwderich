@@ -6,7 +6,7 @@
 **Building a brighter future with tech.**<br />
 Founder of Syntax Genesis · Network Engineer · AI · Web3 · Blockchain · Jakarta, Indonesia
 
-Member since 2025 · 2 followers · following 3
+Member since 2025 · 2 followers · following 4
 
 [Portfolio ↗](https://linktr.ee/frwderich) &nbsp;·&nbsp; [Instagram ↗](https://instagram.com/frwderich) &nbsp;·&nbsp; [YouTube ↗](https://youtube.com/@frwderich) &nbsp;·&nbsp; [TikTok ↗](https://tiktok.com/@frwderich)
 
@@ -46,15 +46,13 @@ A Christian youth community platform with a Prayer Wall, QR/PIN worship attendan
 
 ## GitHub activity
 
-<img src="assets/activity.svg" width="100%" alt="GitHub activity: 1 contribution in the last year, 1 public repository, 1 star, and language share led by TypeScript 98.7%, CSS 1.2%, JavaScript 0.1%" />
+<img src="assets/activity.svg" width="100%" alt="GitHub activity: 2 contributions in the last year, 2 public repositories, 1 star, and language share led by TypeScript 90.8%, JavaScript 8.1%, CSS 1.1%" />
 
-Snapshot: **December 20, 2026** · source: public REST snapshot.
+Snapshot: **December 24, 2026** · source: GitHub GraphQL.
 
-**Contribution record:** 1 contribution · 1 commit · 0 PRs (0 merged, 0% merge rate) · 0 issues · 1 active day.
+**Contribution record:** 2 contributions · 0 commits · 0 PRs (0 merged, 0% merge rate) · 0 issues · 2 active days.
 
-**Repository totals:** 1 public repo · 1 star · 0 forks · 3 following.
-
-**Recent repositories:** `frwderich/remajadanielcws` — 1 commit, 0 PRs, 0 issues, active 2026-11-27
+**Repository totals:** 2 public repos · 1 star · 0 forks · 4 following.
 
 ## GitHub achievements
 
